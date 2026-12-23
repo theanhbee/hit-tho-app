@@ -1,6 +1,6 @@
 // Chạy offline: ưu tiên mạng (bản mới hiện ngay), mất mạng thì dùng bản đã lưu.
-const CACHE = 'hitho-v2';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'hitho-v3';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'nhac-lich.ics'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

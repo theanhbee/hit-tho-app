@@ -12,6 +12,7 @@
   * **Hít vào êm qua mũi 4 giây** (bụng phình tự nhiên, không cố gồng phồng quá mức).
   * **Thở ra chậm qua miệng hoặc mũi 6 giây** (bụng xẹp từ từ, mím môi nhẹ nếu thở miệng).
   * **Lưu ý:** Không nín thở ở giữa hai pha.
+  * **Hít vào thấy đau bụng:** hít nông hơn (~70%), để hai bên sườn nở thay cho bụng (giống Bài 2).
 * **Thời điểm:** 2 lần/ngày — **5 phút** sau khi tập gym (hoặc đầu giờ chiều) và **5–10 phút** ngay trước khi đi ngủ (22h45–23h).
 
 ### Bài 2: Thở khung sườn 360° (Giảm áp lực vùng thượng vị)
@@ -30,9 +31,9 @@
 * **Thời điểm:** Tập **2–3 nhịp** bất cứ khi nào thấy bực bội, căng thẳng ở công ty hoặc cảm giác vùng thượng vị bắt đầu lâm râm co thắt.
 
 ### Bổ trợ khi tập Gym: Nhịp thở 2 thì (Tránh nén bụng)
-* **Lúc dùng lực (đẩy/kéo tạ):** Thở ra đều bằng miệng, gồng nhẹ thành bụng ~20–30%, tuyệt đối không nín thở (Valsalva).
+* **Lúc dùng lực (đẩy/kéo tạ):** Thở ra đều bằng miệng, **bụng để mềm, không gồng**, tuyệt đối không nín thở (Valsalva).
 * **Lúc thả tạ về:** Hít vào êm bằng mũi.
-* **Trong 90 giây nghỉ giữa hiệp:** Ngồi thẳng lưng, thực hiện **3–4 nhịp Bài 1 (4–6)** để hạ nhịp tim nhanh.
+* **Trong 60–90 giây nghỉ giữa hiệp:** Ngồi thẳng lưng, thực hiện **3–4 nhịp Bài 1 (4–6)** để hạ nhịp tim nhanh.
 
 ---
 
@@ -57,7 +58,7 @@
 
 ## 4. Lịch Trình Hàng Ngày (Gym sáng & đi làm 8h30)
 
-* **06h30 – 07h15 (Gym):** Nhịp thở 2 thì + 3–4 nhịp 4–6 lúc nghỉ giữa hiệp.
+* **06h30 – 07h00 (Tập nhẹ, T2–T7):** tạ nhẹ T2/T4/T6, đi bộ T3/T5 (T7 tuỳ chọn) · nhịp thở 2 thì + 3–4 nhịp 4–6 lúc nghỉ giữa hiệp.
 * **07h15:** 3–5 phút Bài 1 (4–6).
 * **12h30 – 12h45:** 5 phút Bài 1 (4–6), ngồi tựa lưng nhẹ.
 * **21h30:** 3–5 phút Bài 2 (360°).
@@ -73,96 +74,86 @@
 
 ### B. Tracker
 * Checklist lịch trong ngày · Pop-up tự kiểm tra sau tập (cảm giác + nhịp tim trước/sau) · Nhật ký giấc ngủ sáng sớm (có tỉnh 4h–5h30 không).
+* Trang Tiến độ lấy số liệu thật: phút thở mỗi ngày so với mục tiêu tuần, nhịp tim trước/sau, số buổi tạ, giấc ngủ tuần này và tuần trước, số lần tức bụng khi tập, mức tạ đang dùng, 15 buổi gần nhất.
 
 ### C. Lộ trình kỹ thuật
 1. **MVP:** Web app 1 file HTML/CSS/JS, lưu `localStorage`.
 2. **PWA:** `manifest` + Service Worker, ghim ra màn hình chính iPhone, chạy offline.
-3. **Nâng cao:** Nhắc lịch (12h30, 21h30, 22h45) + biểu đồ tuần.
+3. **Nhắc giờ + biểu đồ tuần (đã có):** file `nhac-lich.ics` thêm 5 nhắc lặp lại vào app Lịch của iPhone (06h30, 07h15, 12h30, 21h30, 22h45). Sửa giờ thì chạy lại `python tools/gen_ics.py`.
+4. **Sau 4 tuần:** nâng dần cường độ tập khi bụng đã ổn định.
 
 ---
 
-## 6. Chương Trình Gym Cụ Thể (4 buổi tạ + 2 buổi cardio / tuần)
+## 6. Chương Trình Tập Nhẹ (giai đoạn hồi phục dạ dày)
 
-> **Giả định mặc định** (sai thì sửa): tập 06h30–07h15 (~42 phút), mục tiêu tăng cơ + khỏe, trình độ cơ bản–trung bình, phòng gym đủ máy.
-> Mọi bài đều thở 2 thì: **thở ra khi dùng lực, hít vào khi thả về**, gồng bụng nhẹ 20–30%, không nín thở.
+> Bụng đang hồi phục nên 4 tuần đầu chỉ tập **nhẹ**: máy hoặc ngồi tựa lưng, tạ nhẹ, 2 hiệp, **không gồng bụng, không nín thở**, không bài nào ép hay tì vào bụng. Bụng êm ổn định rồi mới nâng cường độ dần.
+> Mọi bài đều thở 2 thì: **thở ra khi dùng lực, hít vào khi thả về**, bụng để mềm.
 
 ### Lịch tuần
 
-| Thứ | Buổi | Nhóm cơ / nội dung | Thời lượng |
+| Thứ | Buổi | Nội dung | Thời lượng |
 | :--- | :--- | :--- | :--- |
-| **T2** | Thân trên A | Ngực · Lưng · Vai | ~42′ |
-| **T3** | Thân dưới A | Đùi trước · Mông | ~42′ |
-| **T4** | Cardio Zone 2 + giãn cơ | Tim mạch · Linh hoạt | ~40′ |
-| **T5** | Thân trên B | Lưng · Ngực dốc · Vai sau | ~42′ |
-| **T6** | Thân dưới B | Đùi sau · Mông | ~42′ |
-| **T7** | Cardio nhẹ (tuỳ chọn) | Đi bộ / đạp xe ngoài trời | 30–40′ |
+| **T2** | Tạ nhẹ A | Lưng · ngực · đùi (máy) | ~30′ |
+| **T3** | Đi bộ nhẹ | Đi bộ đường bằng · giãn cơ nhẹ | ~30′ |
+| **T4** | Tạ nhẹ B | Lưng · vai · chân (ngồi tựa lưng) | ~30′ |
+| **T5** | Đi bộ nhẹ | Đi bộ đường bằng · giãn cơ nhẹ | ~30′ |
+| **T6** | Tạ nhẹ A | Lưng · ngực · đùi (máy) | ~30′ |
+| **T7** | Đi bộ thong thả (tuỳ chọn) | Ngoài trời | 20–30′ |
 | **CN** | Nghỉ | Chỉ thở theo lịch | — |
 
-### Cấu trúc 1 buổi tạ (06h30 – 07h15)
-1. **Khởi động 5′:** 3′ đạp xe nhẹ · xoay vai · mèo–bò ×5 · 10 squat không tạ · 1 hiệp nhẹ (50% tạ) cho bài đầu tiên.
-2. **5 bài chính + 1 bài core (~35′):** nghỉ theo bảng, trong lúc nghỉ thở 3–4 nhịp 4–6.
-3. **07h15:** Bài 1 (4–6) 3–5′ để hạ nhịp tim trước khi ăn sáng.
+### Cấu trúc 1 buổi tạ nhẹ (06h30 – 07h00)
+1. **Khởi động 5′:** 3′ đi bộ hoặc đạp xe thật nhẹ · xoay vai, cổ tay, cổ chân · 1 hiệp làm quen rất nhẹ cho bài đầu tiên.
+2. **5 bài × 2 hiệp (~20′):** nghỉ 60–75 giây, trong lúc nghỉ thở 3–4 nhịp 4–6.
+3. **Xong buổi:** Bài 1 (4–6) 3–5′ để hạ nhịp tim trước khi ăn sáng (app tự mở).
 
-### T2 — Thân trên A (Ngực · Lưng · Vai)
-| # | Bài | Hiệp × Rep | Nghỉ | Thở ra khi… |
-| :-: | :--- | :--- | :-: | :--- |
-| 1 | Đẩy ngực tạ đơn ghế phẳng *(Dumbbell Bench Press)* | 3 × 8–12 | 90s | đẩy tạ lên |
-| 2 | Kéo cáp ngồi *(Seated Cable Row)* | 3 × 10–12 | 90s | kéo cáp về |
-| 3 | Đẩy vai tạ đơn ngồi tựa lưng *(Seated DB Shoulder Press)* | 3 × 10–12 | 90s | đẩy tạ lên |
-| 4 | Kéo xô tay rộng *(Lat Pulldown)* | 3 × 10–12 | 75s | kéo xuống |
-| 5 | Cuốn tay trước + Đẩy cáp tay sau *(Curl + Pushdown, siêu hiệp)* | 2 × 12–15 | 60s | co / đẩy |
-| 6 | Core: Dead bug | 2 × 8 /bên | 45s | duỗi tay chân (thở ra hết) |
-
-### T3 — Thân dưới A (Đùi trước · Mông)
+### Tạ nhẹ A (T2, T6)
 | # | Bài | Hiệp × Rep | Nghỉ | Thở ra khi… | Ghi chú |
 | :-: | :--- | :--- | :-: | :--- | :--- |
-| 1 | Squat ôm tạ trước ngực *(Goblet Squat)* | 3 × 10 | 90s | đứng lên | Xuống tới đùi song song sàn |
-| 2 | RDL tạ đơn *(Romanian Deadlift)* | 3 × 10 | 90s | đứng thẳng lên | Lưng phẳng, tạ sát đùi |
-| 3 | Lunge lùi tạ đơn *(Reverse Lunge)* | 2 × 8 /chân | 75s | đạp về | |
-| 4 | Cuốn đùi sau máy **ngồi** *(Seated Leg Curl)* | 3 × 12 | 60s | cuốn | Không dùng máy nằm sấp (đè bụng) |
-| 5 | Nhón bắp chân đứng *(Calf Raise)* | 2 × 15 | 45s | nhón lên | |
-| 6 | Core: Plank nghiêng *(Side Plank)* | 2 × 20–30s /bên | 45s | thở đều 4–6 | Không nín thở |
+| 1 | Kéo xô máy *(Lat Pulldown)* | 2 × 12–15 | 75s | kéo xuống | Tạ nhẹ |
+| 2 | Đẩy ngực máy ngồi *(Seated Chest Press)* | 2 × 12–15 | 75s | đẩy ra | Tạ rất nhẹ; bụng đau như bị cứa thì dừng bài |
+| 3 | Đá đùi trước máy *(Leg Extension)* | 2 × 12–15 | 60s | đá lên | |
+| 4 | Cuốn đùi sau máy **ngồi** *(Seated Leg Curl)* | 2 × 12–15 | 60s | cuốn | Không dùng máy nằm sấp |
+| 5 | Kéo cáp mặt *(Face Pull)* | 2 × 15 | 60s | kéo về | Đứng thẳng, tạ nhẹ |
 
-### T4 — Cardio Zone 2 + giãn cơ (~40′)
-* **Đi bộ dốc máy chạy** (dốc 6–10%, 5–5,5 km/h) hoặc đạp xe: **25–30′**. Thở mũi được và nói chuyện được thành câu = đúng Zone 2.
-* **Giãn cơ & mobility 10′:** mèo–bò · mở ngực · giãn cơ gập hông · xoay cột sống nằm (thở ra khi vào sâu tư thế).
-* **Bài 1 (4–6) 5′** cuối buổi.
-
-### T5 — Thân trên B (Lưng · Ngực dốc · Vai sau)
-| # | Bài | Hiệp × Rep | Nghỉ | Thở ra khi… |
-| :-: | :--- | :--- | :-: | :--- |
-| 1 | Đẩy ngực dốc tạ đơn, ghế 30° *(Incline DB Press)* | 3 × 8–12 | 90s | đẩy tạ lên |
-| 2 | Chèo tạ đơn 1 tay *(One-arm DB Row)* | 3 × 10 /bên | 60s | kéo tạ lên |
-| 3 | Kéo xô tay hẹp *(Close-grip Pulldown)* | 3 × 10–12 | 75s | kéo xuống |
-| 4 | Dang tạ ngang *(Lateral Raise)* | 3 × 12–15 | 60s | nâng tạ |
-| 5 | Kéo cáp mặt *(Face Pull)* | 2 × 15 | 60s | kéo về |
-| 6 | Core: Pallof press (chống xoay) | 2 × 10 /bên | 45s | đẩy cáp ra |
-
-### T6 — Thân dưới B (Đùi sau · Mông)
+### Tạ nhẹ B (T4)
 | # | Bài | Hiệp × Rep | Nghỉ | Thở ra khi… | Ghi chú |
 | :-: | :--- | :--- | :-: | :--- | :--- |
-| 1 | Đạp đùi máy *(Leg Press)* | 3 × 12 | 90s | đạp lên | Gối hạ ~90°, không ép sát bụng |
-| 2 | Kéo cáp giữa hai chân *(Cable Pull-through)* | 3 × 12 | 75s | đẩy hông tới | |
-| 3 | Bước bục tạ đơn *(DB Step-up)* | 2 × 10 /chân | 75s | bước lên | |
-| 4 | Đá đùi trước máy *(Leg Extension)* | 3 × 12–15 | 60s | đá lên | |
-| 5 | Nhón bắp chân ngồi *(Seated Calf Raise)* | 2 × 15 | 45s | nhón lên | |
-| 6 | Core: Bird dog | 2 × 8 /bên | 45s | duỗi tay chân | |
+| 1 | Kéo cáp ngồi *(Seated Cable Row)* | 2 × 12–15 | 75s | kéo về | Không tì ngực hoặc bụng vào đệm |
+| 2 | Dang tạ ngang ngồi *(Seated Lateral Raise)* | 2 × 12–15 | 60s | nâng tạ | Tạ 1–3 kg |
+| 3 | Ngồi xuống – đứng lên ghế *(Chair Squat)* | 2 × 10–12 | 60s | đứng lên | Không tạ, không cúi gập người |
+| 4 | Dạng hông máy *(Hip Abduction)* | 2 × 15 | 60s | mở chân | |
+| 5 | Cuốn tay trước ngồi *(Seated DB Curl)* | 2 × 12–15 | 60s | co tay | Ngồi tựa lưng |
 
-### T7 — Cardio nhẹ (tuỳ chọn)
-* Đi bộ nhanh / đạp xe ngoài trời **30–40′** Zone 2 + **Bài 2 (360°) 3′** cuối buổi.
+### Đi bộ nhẹ (T3, T5; T7 tuỳ chọn)
+* **Đi bộ đường bằng 15–20′** (máy chạy không dốc, 4–4,5 km/h): thở mũi đều, nói chuyện được thành câu.
+* **Giãn cơ nhẹ 8–10′:** xoay vai · mở ngực vịn khung cửa · giãn bắp chân và đùi trước vịn tường. Không cúi gập ép bụng, không ưỡn lưng căng bụng.
+* **Xong buổi:** Bài 1 (4–6) 5′ (app tự mở).
+* **T7:** đi bộ thong thả ngoài trời 20–30′.
 
-### Tăng tiến 4 tuần (chạy song song lộ trình thở)
+### Cường độ 4 tuần đầu (sau đó nâng dần)
 | Tuần | Mức tạ | Hiệp | Ghi chú |
 | :--- | :--- | :--- | :--- |
-| **1** | Nhẹ: làm xong vẫn còn dư ~4 rep (RPE 6) | 2–3 | Học kỹ thuật + nhịp thở 2 thì, ghi lại mức tạ |
-| **2** | Vừa: còn dư ~3 rep (RPE 7) | 3 | Làm đủ rep tối đa cả 3 hiệp mà vẫn thở êm → buổi sau tăng tạ nhỏ nhất |
-| **3** | Khá nặng: còn dư ~2 rep (RPE 8) | 3 | Tiếp tục "đủ rep → tăng tạ" |
-| **4** | Giảm tải: giữ tạ tuần 3 | 2 | Cho cơ & dạ dày hồi phục; tuần 5 lặp lại chu kỳ với mức tạ mới |
+| **1** | Rất nhẹ: làm xong còn dư 5–6 rep | 2 | Học động tác + nhịp thở 2 thì, app tự ghi mức tạ |
+| **2** | Nhẹ: còn dư ~5 rep | 2 | Tăng 1 nấc tạ nếu tuần 1 bụng êm |
+| **3** | Nhẹ–vừa: còn dư ~4 rep | 2 | Vẫn thở êm, bụng mềm |
+| **4** | Giữ mức tuần 3 | 2 | Cho cơ và bụng nghỉ |
+
+* **Chỉ tăng khi cả tuần trước không tức bụng.** Trang Tiến độ đếm số lần bấm "Tức bụng · bỏ bài".
+* **Sau tuần 4:** nâng cường độ dần (thêm hiệp, thêm bài) khi bụng đã ổn định.
 
 ### Luật an toàn cho bụng
-* **Phải nín thở mới đẩy nổi rep cuối** → tạ quá nặng, giảm 10%.
-* **Tức / quặn vùng thượng vị khi tập** → dừng hiệp, làm Bài 3 (SOS) 2–3 nhịp, đổi sang bài nhẹ hơn hoặc dừng buổi.
-* **Tránh:** gập bụng crunch/sit-up, nâng chân treo xà, Russian twist; máy nằm sấp đè bụng (cuốn đùi nằm, chèo tựa ngực); ghế dốc đầu thấp; đẩy tạ tối đa (1RM).
-* **Core thay thế:** dead bug, bird dog, plank nghiêng, Pallof press: giữ thân mà không ép bụng.
-* **Ăn uống:** tập lúc bụng nhẹ (nếu run tay / chóng mặt thì ăn nửa quả chuối trước 30′); uống từng ngụm nhỏ giữa bài; không uống nước có ga, pre-workout hay cà phê đặc lúc bụng đói.
-* Nếu đã được chẩn đoán bệnh dạ dày (trào ngược, loét…), hỏi bác sĩ trước khi tăng tạ nặng.
+* **Bụng đau như bị cứa** → dừng bài đó ngay, ngồi nghỉ, thở 4–6; lần sau bỏ bài đó hoặc giảm tạ. Trong app bấm **"Tức bụng · bỏ bài"**.
+* **Tức / đầy vùng trên rốn** → dừng hiệp, thở SOS 2–3 nhịp, đi bộ chậm vài phút; chưa đỡ thì nghỉ buổi đó.
+* **Không gồng bụng, không nín thở.** Phải gồng mới nâng nổi là tạ quá nặng.
+* **Tạm bỏ:** hít đất, plank, gập bụng, nâng chân, squat hoặc deadlift có tạ, đạp đùi máy, chạy, nhảy; máy nằm sấp hoặc đệm tì vào ngực, bụng.
+* **Ăn uống:** tập cách bữa chính 2–3 tiếng; sáng đói cồn cào thì ăn nhẹ món dễ tiêu trước ~45′; uống từng ngụm nước nhỏ. Trước tập tránh sữa, nước có ga, cà phê đặc, pre-workout, thực phẩm bổ sung.
+* **Không tự uống thuốc giảm đau nhóm NSAID** (ibuprofen, aspirin…), dễ hại dạ dày.
+* **Sau bữa tối:** đi bộ chậm 10–15′, không nằm ngay.
+* **Đau dữ dội, nôn, đi ngoài phân đen hoặc chóng mặt nhiều** → ngừng tập và đi khám.
+
+---
+
+## 7. Nhắc Giờ Trên iPhone
+
+Mở app → nút ba chấm (Cài đặt) → **Thêm 5 nhắc giờ vào app Lịch** → iPhone hiện danh sách sự kiện → **Thêm tất cả**.
+Gồm: 06h30 tập nhẹ (T2–T7) · 07h15 thở 4–6 · 12h30 thở 4–6 sau bữa trưa · 21h30 thở khung sườn 360° · 22h45 thở 4–6 trước khi ngủ.

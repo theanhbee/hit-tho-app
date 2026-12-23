@@ -1,0 +1,103 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//hit-tho-app//nhac-gio//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hít Thở
+X-WR-TIMEZONE:Asia/Ho_Chi_Minh
+BEGIN:VTIMEZONE
+TZID:Asia/Ho_Chi_Minh
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0700
+TZOFFSETTO:+0700
+TZNAME:+07
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:hitho-tap-nhe@theanhbee.github.io
+DTSTAMP:20261223T000000Z
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261223T063000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261223T070000
+RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA
+SUMMARY:Tập nhẹ buổi sáng
+DESCRIPTION:T2\, T4\, T6: tạ nhẹ. T3\, T5: đi bộ nhẹ. T7: đi bộ
+  thong thả (tuỳ chọn). Bụng để mềm\, không gồng\, không n
+ ín thở.\nMở app: https://theanhbee.github.io/hit-tho-app/#gym
+URL:https://theanhbee.github.io/hit-tho-app/#gym
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tập nhẹ buổi sáng
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hitho-tho-sang@theanhbee.github.io
+DTSTAMP:20261223T000000Z
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261223T071500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261223T072000
+RRULE:FREQ=DAILY
+SUMMARY:Thở 4–6 · 5 phút
+DESCRIPTION:Ngồi thẳng lưng. Hít vào 4 giây\, thở ra 6 giây.\nM
+ ở app: https://theanhbee.github.io/hit-tho-app/#pacer/r46/5
+URL:https://theanhbee.github.io/hit-tho-app/#pacer/r46/5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Thở 4–6 · 5 phút
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hitho-tho-trua@theanhbee.github.io
+DTSTAMP:20261223T000000Z
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261223T123000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261223T123500
+RRULE:FREQ=DAILY
+SUMMARY:Thở 4–6 sau bữa trưa
+DESCRIPTION:Ngồi tựa lưng nhẹ\, 5 phút.\nMở app: https://theanhbe
+ e.github.io/hit-tho-app/#pacer/r46/5
+URL:https://theanhbee.github.io/hit-tho-app/#pacer/r46/5
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Thở 4–6 sau bữa trưa
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hitho-tho-suon@theanhbee.github.io
+DTSTAMP:20261223T000000Z
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261223T213000
+DTEND;TZID=Asia/Ho_Chi_Minh:20261223T213300
+RRULE:FREQ=DAILY
+SUMMARY:Thở khung sườn 360°
+DESCRIPTION:Ngồi thẳng\, hai tay ôm sườn dưới\, 3 phút.\nMở a
+ pp: https://theanhbee.github.io/hit-tho-app/#pacer/rib/3
+URL:https://theanhbee.github.io/hit-tho-app/#pacer/rib/3
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Thở khung sườn 360°
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hitho-tho-ngu@theanhbee.github.io
+DTSTAMP:20261223T000000Z
+DTSTART;TZID=Asia/Ho_Chi_Minh:20261223T224500
+DTEND;TZID=Asia/Ho_Chi_Minh:20261223T225500
+RRULE:FREQ=DAILY
+SUMMARY:Thở 4–6 trước khi ngủ
+DESCRIPTION:Nằm ngửa hoặc nghiêng trái\, 5–10 phút.\nMở app: h
+ ttps://theanhbee.github.io/hit-tho-app/#pacer/r46/10
+URL:https://theanhbee.github.io/hit-tho-app/#pacer/r46/10
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Thở 4–6 trước khi ngủ
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

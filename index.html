@@ -233,6 +233,7 @@ a.row:active,button.row:active,.row>a.tx:active{opacity:.6}
 .chart .b{flex:1;height:100%;display:flex;align-items:flex-end;position:relative}
 .chart .b i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:var(--teal)}
 .chart .b span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--label2)}
+.chart .b span.today{color:var(--blue);font-weight:700}
 .sl7{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-top:12px}
 .sl7 span{font-size:12px;color:var(--label2)}
 .sl7 i{display:block;width:26px;height:26px;border-radius:50%;margin:6px auto 0;border:1.5px dashed var(--label3)}
@@ -308,6 +309,7 @@ body.full .tabs{display:none}
   <div class="sec">
     <div class="sh"><h2>Lịch hôm nay</h2><span id="hCount"></span></div>
     <div class="grp" id="hList" style="--in:74px"></div>
+    <div class="foot" id="hIcs"><a class="c-blue" onclick="go('settings')">Bật nhắc giờ trên iPhone ›</a></div>
   </div>
 
   <div class="sec">
@@ -323,18 +325,19 @@ body.full .tabs{display:none}
   <div class="sec s">
     <div class="grp">
       <div class="row"><span class="sq bg-teal"><svg class="ic"><use href="#i-wind"/></svg></span><span class="tx"><b class="b6">Bài 1 · Thở 4–6</b><small>Bài nền tảng, kích hoạt thần kinh phế vị</small></span><button class="pill" onclick="ua();go('pacer/r46/5')">Bắt đầu</button></div>
-      <div class="row kv"><span class="k">Hít vào</span><span class="v">4 giây, êm qua mũi, bụng phình tự nhiên</span></div>
+      <div class="row kv"><span class="k">Hít vào</span><span class="v">4 giây, êm qua mũi, bụng phình nhẹ, không cố đẩy</span></div>
       <div class="row kv"><span class="k">Thở ra</span><span class="v">6 giây, chậm qua miệng hoặc mũi, bụng xẹp từ từ</span></div>
       <div class="row kv"><span class="k">Lưu ý</span><span class="v">Không nín thở giữa hai pha</span></div>
+      <div class="row kv"><span class="k">Thấy đau</span><span class="v">Hít nông hơn, khoảng 70%, để hai bên sườn nở thay cho bụng</span></div>
     </div>
-    <div class="foot">Sau gym 3–5 phút · sau bữa trưa 5 phút · trước khi ngủ 5–10 phút.</div>
+    <div class="foot">Sau buổi tập 3–5 phút · sau bữa trưa 5 phút · trước khi ngủ 5–10 phút.</div>
   </div>
 
   <div class="sec">
     <div class="grp">
       <div class="row"><span class="sq bg-blue"><svg class="ic"><use href="#i-wind"/></svg></span><span class="tx"><b class="b6">Bài 2 · Khung sườn 360°</b><small>Giảm áp lực vùng thượng vị</small></span><button class="pill" onclick="ua();go('pacer/rib/3')">Bắt đầu</button></div>
       <div class="row kv"><span class="k">Tư thế</span><span class="v">Ngồi thẳng, hai tay ôm hai bên sườn dưới</span></div>
-      <div class="row kv"><span class="k">Hít vào</span><span class="v">4 giây, bụng trước và hai bên sườn cùng nở đẩy tay ra</span></div>
+      <div class="row kv"><span class="k">Hít vào</span><span class="v">4 giây, hai bên sườn nở đẩy tay ra, bụng chỉ phình nhẹ</span></div>
       <div class="row kv"><span class="k">Thở ra</span><span class="v">6 giây, khung sườn thu êm lại</span></div>
     </div>
     <div class="foot">Buổi tối 3–5 phút, cách bữa tối ít nhất 2 tiếng.</div>
@@ -353,11 +356,11 @@ body.full .tabs{display:none}
   <div class="sec">
     <div class="grp">
       <div class="row"><span class="sq bg-orange"><svg class="ic"><use href="#i-dumb"/></svg></span><span class="tx"><b class="b6">Khi tập gym · thở 2 thì</b><small>Tránh nén bụng</small></span></div>
-      <div class="row kv"><span class="k">Dùng lực</span><span class="v">Thở ra bằng miệng, gồng bụng nhẹ 20–30%</span></div>
+      <div class="row kv"><span class="k">Dùng lực</span><span class="v">Thở ra đều bằng miệng, bụng để mềm, không gồng</span></div>
       <div class="row kv"><span class="k">Thả về</span><span class="v">Hít vào êm bằng mũi</span></div>
       <div class="row kv"><span class="k">Nghỉ hiệp</span><span class="v">Ngồi thẳng, 3–4 nhịp thở 4–6</span></div>
     </div>
-    <div class="foot">Tuyệt đối không nín thở khi đẩy tạ (Valsalva).</div>
+    <div class="foot">Không nín thở, không gồng bụng. Phải gồng mới nâng nổi là tạ đang quá nặng.</div>
   </div>
 
   <div class="sec">
@@ -378,17 +381,17 @@ body.full .tabs{display:none}
   <div class="sec">
     <div class="sh"><h2>Lịch tuần</h2></div>
     <div class="grp" id="gDays" style="--in:60px"></div>
-    <div class="foot">Buổi tạ khoảng 42 phút: khởi động 5 phút, 5 bài chính và 1 bài core, rồi 07:15 thở 4–6.</div>
+    <div class="foot">Buổi tạ khoảng 30 phút: khởi động 5 phút, 5 bài trên máy hoặc ngồi tựa lưng, mỗi bài 2 hiệp. Xong buổi, app mở Thở 4–6.</div>
   </div>
   <div class="sec">
-    <div class="sh"><h2>Tăng tiến 4 tuần</h2></div>
+    <div class="sh"><h2>Cường độ 4 tuần đầu</h2></div>
     <div class="grp" id="gProg" style="--in:54px"></div>
-    <div class="foot">Làm đủ số rep tối đa ở tất cả các hiệp mà vẫn thở êm thì buổi sau tăng mức tạ nhỏ nhất.</div>
+    <div class="foot">Chỉ tăng 1 nấc tạ khi cả tuần trước không bị tức bụng. Hết 4 tuần, bụng ổn định thì nâng dần cường độ.</div>
   </div>
   <div class="sec">
     <div class="sh"><h2>An toàn cho bụng</h2></div>
     <div class="grp" id="gSafe" style="--in:52px"></div>
-    <div class="foot">Nếu đã được chẩn đoán bệnh dạ dày (trào ngược, loét…), hỏi bác sĩ trước khi tăng tạ nặng.</div>
+    <div class="foot">Đau dữ dội, nôn, đi ngoài phân đen hoặc chóng mặt nhiều: ngừng tập và đi khám.</div>
   </div>
 </section>
 
@@ -397,7 +400,7 @@ body.full .tabs{display:none}
   <div class="backbar"><button class="back" onclick="go('gym')"><svg class="bk"><use href="#i-back"/></svg>Gym</button></div>
   <header class="lthead tight"><div><div class="kick" id="sKick"></div><h1 class="lt" id="sName"></h1><p class="lsub" id="sFocus"></p></div></header>
   <div class="sec s" id="sStartWrap"><button class="btn orange" id="sStart">Bắt đầu buổi tập</button></div>
-  <div class="sec" id="sWarm"><div class="cap">Khởi động · 5 phút</div><div class="grp pad" style="font-size:15px">3 phút đạp xe nhẹ · xoay vai · mèo–bò 5 lần · 10 squat không tạ · 1 hiệp nhẹ (50% tạ) cho bài đầu tiên</div></div>
+  <div class="sec" id="sWarm"><div class="cap">Khởi động · 5 phút</div><div class="grp pad" style="font-size:15px">3 phút đi bộ hoặc đạp xe thật nhẹ · xoay vai, cổ tay, cổ chân · 1 hiệp làm quen rất nhẹ cho bài đầu tiên</div></div>
   <div class="sec"><div class="cap" id="sListCap">Bài chính</div><div class="grp" id="sList" style="--in:52px"></div></div>
   <div class="sec" id="sEnd"><div class="cap">Kết thúc · 07:15</div><div class="grp"><a class="row" onclick="ua();go('pacer/r46/5')"><span class="tx"><b>Thở 4–6</b><small>3–5 phút · hạ nhịp tim trước khi ăn sáng</small></span><svg class="chev"><use href="#i-chev"/></svg></a></div></div>
 </section>
@@ -414,7 +417,7 @@ body.full .tabs{display:none}
   <div class="sec"><div class="cap">Nhịp thở</div><div class="grp" id="wBreath"></div></div>
   <div class="sec"><div class="cap">Các hiệp</div><div class="grp" id="wSets"></div></div>
   <div class="sec" id="wHowWrap"><div class="cap">Cách làm</div><div class="grp pad" style="font-size:15px" id="wHow"></div></div>
-  <div class="sec btns"><button class="btn t-red" id="wHeavy" onclick="heavy()">Phải nín thở</button><button class="btn orange" id="wDone" onclick="setDone()">Xong hiệp</button></div>
+  <div class="sec btns"><button class="btn t-red" id="wStom" onclick="stomach()">Tức bụng · bỏ bài</button><button class="btn orange" id="wDone" onclick="setDone()">Xong hiệp</button></div>
 </section>
 
 <!-- ============ NGHỈ GIỮA HIỆP ============ -->
@@ -428,7 +431,7 @@ body.full .tabs{display:none}
   <p class="rh">Thở 3–4 nhịp 4–6 để tim hạ nhanh</p>
   <div class="rbs"><button class="rb gray" onclick="restAdd(15)">+15 giây</button><button class="rb orange" onclick="restEnd()">Bỏ qua</button></div>
   <div class="sec"><div class="grp"><div class="row"><span class="tx"><small style="margin:0 0 2px">Tiếp theo</small><b id="rNext"></b></span></div></div></div>
-  <button class="lnk" onclick="ua();go('sos')">Bụng tức hoặc quặn? Thở SOS</button>
+  <button class="lnk" onclick="ua();sosBack='play';go('sos')">Bụng tức hoặc quặn? Thở SOS</button>
 </section>
 
 <!-- ============ THỞ (PACER) ============ -->
@@ -483,52 +486,38 @@ body.full .tabs{display:none}
 
 <!-- ============ TIẾN ĐỘ ============ -->
 <section class="screen" id="prog">
-  <header class="lthead"><div><div class="kick">Tuần 1 · 21–27 tháng 12</div><h1 class="lt">Tiến độ</h1></div></header>
-  <div class="sec s"><div class="grp stats">
-    <div><b>52<em>phút</em></b><small>Thở tuần này</small></div>
-    <div><b class="c-green">−5<em>bpm</em></b><small>Nhịp tim sau thở</small></div>
-    <div><b>3/4</b><small>Buổi tạ</small></div>
-  </div></div>
+  <header class="lthead"><div><div class="kick" id="prKick"></div><h1 class="lt">Tiến độ</h1></div></header>
+  <div class="sec s"><div class="grp stats" id="prStats"></div></div>
   <div class="sec">
-    <div class="sh"><h2>Phút thở mỗi ngày</h2></div>
-    <div class="grp pad"><div class="chart">
-      <div class="goal" style="bottom:133px"><span>Mục tiêu 13 phút</span></div>
-      <div class="b"><i style="height:111px"></i><span>T2</span></div>
-      <div class="b"><i style="height:128px"></i><span>T3</span></div>
-      <div class="b"><i style="height:111px"></i><span>T4</span></div>
-      <div class="b"><i style="height:34px"></i><span>T5</span></div>
-      <div class="b"><i style="height:3px;opacity:.3"></i><span>T6</span></div>
-      <div class="b"><i style="height:3px;opacity:.3"></i><span>T7</span></div>
-      <div class="b"><i style="height:3px;opacity:.3"></i><span>CN</span></div>
-    </div></div>
+    <div class="sh"><h2>Phút thở mỗi ngày</h2><span id="prAvg"></span></div>
+    <div class="grp pad"><div class="chart" id="prChart"></div></div>
   </div>
   <div class="sec">
-    <div class="sh"><h2>Giấc ngủ</h2></div>
+    <div class="sh"><h2>Giấc ngủ</h2><span id="prSleepN"></span></div>
     <div class="grp pad">
       <div class="tx"><b>Có tỉnh lúc 4h–5h30 không?</b></div>
-      <div class="sl7"><div><span>T2</span><i class="y"></i></div><div><span>T3</span><i class="n"></i></div><div><span>T4</span><i class="n"></i></div><div><span>T5</span><i></i></div><div><span>T6</span><i></i></div><div><span>T7</span><i></i></div><div><span>CN</span><i></i></div></div>
+      <div class="sl7" id="prSleep"></div>
       <div class="legend"><span><i style="background:var(--indigo)"></i>Ngủ xuyên đêm</span><span><i style="background:var(--red)"></i>Tỉnh sớm</span></div>
     </div>
+    <div class="foot" id="prSleepF"></div>
   </div>
   <div class="sec">
-    <div class="sh"><h2>Mức tạ</h2></div>
-    <div class="grp">
-      <div class="row"><span class="tx"><b>Đẩy ngực tạ đơn</b><small>Thứ Hai · 3 × 12</small></span><span class="val">14 kg</span></div>
-      <div class="row"><span class="tx"><b>Squat ôm tạ trước ngực</b><small>Thứ Ba · 3 × 10</small></span><span class="val">16 kg</span></div>
-      <div class="row"><span class="tx"><b>Kéo cáp ngồi</b><small>Thứ Hai · 3 × 12</small></span><span class="val">30 kg</span></div>
-      <div class="row"><span class="tx"><b>Chèo tạ đơn 1 tay</b><small>Thứ Năm · 3 × 10</small></span><span class="val">16 kg</span></div>
-    </div>
-    <div class="foot">Số lần phải nín thở vì tạ nặng tuần này: 0.</div>
+    <div class="sh"><h2>Bụng khi tập</h2></div>
+    <div class="grp" id="prGut"></div>
+    <div class="foot" id="prGutF"></div>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Mức tạ đang dùng</h2></div>
+    <div class="grp" id="prKg"></div>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Nhật ký</h2><span id="prLogN"></span></div>
+    <div class="grp" id="prLog" style="--in:58px"></div>
   </div>
   <div class="sec">
     <div class="sh"><h2>Lộ trình thở</h2></div>
-    <div class="grp" style="--in:54px">
-      <div class="row top"><span class="wkn cur tl">1</span><span class="tx"><b>Tạo thói quen</b><small>Thở 4–6: 5 phút × 2 lần/ngày · khung sườn 3 phút buổi tối</small></span><span class="tag" style="background:var(--teal-t);color:var(--teal)">Tuần này</span></div>
-      <div class="row top"><span class="wkn">2</span><span class="tx"><b>Kéo dài thở ra</b><small>5 phút sáng + 8–10 phút tối · nâng dần lên 4–7 hoặc 4–8</small></span></div>
-      <div class="row top"><span class="wkn">3</span><span class="tx"><b>Thành phản xạ (tuần 3–4)</b><small>10 phút tối · dùng khi nghỉ giữa hiệp, khi tỉnh sớm · SOS ngay khi chớm bực</small></span></div>
-    </div>
+    <div class="grp" id="prRoad" style="--in:54px"></div>
   </div>
-  <div class="foot" style="margin:18px 20px 0">Số liệu trang này đang là dữ liệu mẫu để xem giao diện. Bản thật sẽ lấy từ nhật ký tập.</div>
 </section>
 
 <!-- ============ CÀI ĐẶT ============ -->
@@ -542,11 +531,17 @@ body.full .tabs{display:none}
     <label class="row"><span class="tx"><b>Chuông báo chuyển pha</b></span><input type="checkbox" class="sw" id="stSound"></label>
     <label class="row"><span class="tx"><b>Giữ màn hình sáng khi tập</b></span><input type="checkbox" class="sw" id="stWake"></label>
   </div><div class="foot">iPhone không cho ứng dụng web rung máy, nên app báo chuyển pha bằng tiếng chuông trầm. Gạt im lặng sẽ tắt tiếng.</div></div>
-  <div class="sec"><div class="cap">Nhắc lịch</div><div class="grp">
-    <div class="row"><span class="tx"><b>12:30 · Sau bữa trưa</b></span><input type="checkbox" class="sw" disabled></div>
-    <div class="row"><span class="tx"><b>21:30 · Khung sườn 360°</b></span><input type="checkbox" class="sw" disabled></div>
-    <div class="row"><span class="tx"><b>22:45 · Trước khi ngủ</b></span><input type="checkbox" class="sw" disabled></div>
-  </div><div class="foot">Sắp có.</div></div>
+  <div class="sec"><div class="cap">Nhắc giờ trên iPhone</div><div class="grp" style="--in:74px">
+    <div class="row"><span class="tm">06:30</span><span class="tx"><b>Tập nhẹ buổi sáng</b><small>Thứ Hai – Thứ Bảy · khoảng 30 phút</small></span></div>
+    <div class="row"><span class="tm">07:15</span><span class="tx"><b>Thở 4–6</b><small>Hằng ngày · 5 phút</small></span></div>
+    <div class="row"><span class="tm">12:30</span><span class="tx"><b>Thở 4–6 sau bữa trưa</b><small>Hằng ngày · 5 phút</small></span></div>
+    <div class="row"><span class="tm">21:30</span><span class="tx"><b>Thở khung sườn 360°</b><small>Hằng ngày · 3 phút</small></span></div>
+    <div class="row"><span class="tm">22:45</span><span class="tx"><b>Thở 4–6 trước khi ngủ</b><small>Hằng ngày · 10 phút</small></span></div>
+  </div></div>
+  <div class="sec s"><div class="grp">
+    <a class="row" href="nhac-lich.ics" target="_blank" rel="noopener" onclick="S.set('ics',1)"><span class="tx"><b class="c-blue">Thêm 5 nhắc giờ vào app Lịch</b></span></a>
+    <button class="row" onclick="copyIcs()"><span class="tx"><b class="c-blue">Sao chép link nhắc giờ</b></span></button>
+  </div><div class="foot">Bấm “Thêm 5 nhắc giờ…”, iPhone hiện danh sách sự kiện lặp lại, chọn “Thêm tất cả”. Đến giờ máy báo như lịch hẹn. Bấm mà không thấy gì thì sao chép link rồi dán vào Safari. Muốn bỏ một nhắc: mở app Lịch, xoá sự kiện đó và chọn xoá cho các ngày sau.</div></div>
   <div class="sec"><div class="grp"><button class="row" onclick="resetData()"><span class="tx"><b class="c-red">Xoá dữ liệu đã lưu</b></span></button></div></div>
 </section>
 
@@ -597,59 +592,54 @@ function toggleTheme() {
 }
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) {}
 
-/* ---------- Chương trình gym ---------- */
+/* ---------- Chương trình tập nhẹ (giai đoạn hồi phục dạ dày) ---------- */
+// Máy hoặc ngồi tựa lưng, tạ nhẹ, 2 hiệp. Không gồng bụng, không nín thở, không bài nào ép hay tì vào bụng.
+// Cường độ sẽ nâng dần sau 4 tuần, khi bụng đã ổn định.
 // [tên, tên tiếng Anh, hiệp × rep, nghỉ, nhịp thở, lưu ý, cách làm]
+const LA = [
+  ['Kéo xô máy', 'Lat Pulldown · tạ nhẹ', '2 × 12–15', '75s', 'Thở ra khi kéo xuống', '', 'Ngồi thẳng, đùi chặn dưới đệm. Kéo thanh về ngang cằm, khuỷu tay hướng xuống sườn, thả lên chậm.'],
+  ['Đẩy ngực máy ngồi', 'Seated Chest Press · tạ rất nhẹ', '2 × 12–15', '75s', 'Thở ra khi đẩy ra', 'Thấy bụng đau như bị cứa thì dừng bài này', 'Lưng tựa sát đệm, tay cầm ngang giữa ngực. Đẩy ra không khoá khuỷu, về chậm 2 giây.'],
+  ['Đá đùi trước máy', 'Leg Extension', '2 × 12–15', '60s', 'Thở ra khi đá lên', '', 'Lưng tựa ghế, đá thẳng gối, giữ 1 giây rồi hạ chậm.'],
+  ['Cuốn đùi sau máy ngồi', 'Seated Leg Curl', '2 × 12–15', '60s', 'Thở ra khi cuốn', 'Không dùng máy nằm sấp vì đè bụng', 'Đệm chặn trên gối, cuốn gót về dưới ghế, thả về chậm 2 giây.'],
+  ['Kéo cáp mặt', 'Face Pull · tạ nhẹ', '2 × 15', '60s', 'Thở ra khi kéo về', '', 'Dây cáp ngang mặt, đứng thẳng. Kéo về phía trán, tách hai tay ra hai bên tai.']
+];
+const LB = [
+  ['Kéo cáp ngồi', 'Seated Cable Row · tạ nhẹ', '2 × 12–15', '75s', 'Thở ra khi kéo về', 'Không tì ngực hoặc bụng vào đệm', 'Ngồi thẳng, gối hơi chùng. Kéo tay cầm về dưới ngực, ép hai bả vai lại, không ngả người ra sau.'],
+  ['Dang tạ ngang ngồi', 'Seated Lateral Raise · tạ 1–3 kg', '2 × 12–15', '60s', 'Thở ra khi nâng tạ', '', 'Ngồi tựa lưng, khuỷu hơi cong, nâng tạ tới ngang vai, không nhún vai.'],
+  ['Ngồi xuống đứng lên ghế', 'Chair Squat · không tạ', '2 × 10–12', '60s', 'Hít khi ngồi xuống, thở ra khi đứng lên', 'Không cúi gập người về trước', 'Đứng trước ghế, ngồi chạm ghế thật nhẹ rồi đứng lên. Lưng thẳng, gối mở theo mũi chân.'],
+  ['Dạng hông máy', 'Hip Abduction', '2 × 15', '60s', 'Thở ra khi mở chân', '', 'Lưng tựa ghế, mở hai đùi ra chậm, giữ 1 giây, khép lại chậm.'],
+  ['Cuốn tay trước ngồi', 'Seated Dumbbell Curl · tạ nhẹ', '2 × 12–15', '60s', 'Thở ra khi co tay', '', 'Ngồi tựa lưng, khuỷu tay sát thân, không đung đưa người.']
+];
+const WALK = [
+  ['Đi bộ nhẹ', 'Đường bằng hoặc máy chạy không dốc, 4–4,5 km/h', '15–20′', '', 'Thở mũi đều, nói chuyện được thành câu', '', 'Đi thong thả, không cần ra nhiều mồ hôi. Thấy tức bụng thì đi chậm lại.'],
+  ['Giãn cơ nhẹ', 'Xoay vai, mở ngực vịn khung cửa, giãn bắp chân và đùi trước vịn tường', '8–10′', '', 'Thở ra khi vào sâu tư thế', 'Không cúi gập ép bụng, không ưỡn lưng căng bụng', 'Mỗi động tác khoảng 1 phút, không ép tới đau.']
+];
 const W = [
- {d:'T2', t:'lift', name:'Thân trên A', focus:'Ngực, lưng, vai', min:42, ex:[
-  ['Đẩy ngực tạ đơn ghế phẳng','Dumbbell Bench Press','3 × 8–12','90s','Thở ra khi đẩy tạ lên','','Bả vai ép xuống ghế, hạ tạ ngang giữa ngực, khuỷu tay chếch khoảng 45° so với thân.'],
-  ['Kéo cáp ngồi','Seated Cable Row','3 × 10–12','90s','Thở ra khi kéo cáp về','','Ngồi thẳng, kéo tay cầm về phía rốn, ép hai bả vai lại; không ngả người ra sau.'],
-  ['Đẩy vai tạ đơn ngồi tựa lưng','Seated Dumbbell Shoulder Press','3 × 10–12','90s','Thở ra khi đẩy tạ lên','','Lưng tựa sát ghế, đẩy tạ thẳng lên trên đầu, hạ xuống ngang tai.'],
-  ['Kéo xô tay rộng','Lat Pulldown','3 × 10–12','75s','Thở ra khi kéo xuống','','Kéo thanh về trên ngực, khuỷu tay hướng xuống sườn; không giật người.'],
-  ['Cuốn tay trước + đẩy cáp tay sau','Biceps Curl + Triceps Pushdown, làm liền 2 bài','2 × 12–15','60s','Thở ra khi co hoặc đẩy','','Làm liền 2 bài rồi mới nghỉ. Khuỷu tay giữ sát thân, không đung đưa người.'],
-  ['Dead bug','Core chống ưỡn lưng','2 × 8 /bên','45s','Thở ra hết khi duỗi tay chân','','Nằm ngửa, lưng dưới áp sàn; duỗi tay và chân đối diện, thở ra hết rồi mới thu về.']]},
- {d:'T3', t:'lift', name:'Thân dưới A', focus:'Đùi trước, mông', min:42, ex:[
-  ['Squat ôm tạ trước ngực','Goblet Squat','3 × 10','90s','Hít khi xuống, thở ra khi đứng lên','Chỉ xuống tới đùi song song sàn','Ôm tạ sát ngực, gối mở theo hướng mũi chân, lưng thẳng.'],
-  ['RDL tạ đơn','Romanian Deadlift','3 × 10','90s','Thở ra khi đứng thẳng lên','','Gối hơi chùng, đẩy hông ra sau, tạ trượt sát đùi; lưng luôn phẳng.'],
-  ['Lunge lùi tạ đơn','Reverse Lunge','2 × 8 /chân','75s','Thở ra khi đạp đứng lên','','Bước lùi một bước dài, gối sau gần chạm sàn, đạp gót chân trước để đứng lên.'],
-  ['Cuốn đùi sau máy ngồi','Seated Leg Curl','3 × 12','60s','Thở ra khi cuốn','Không dùng máy nằm sấp vì đè bụng','Đệm chặn trên gối, cuốn gót về dưới ghế, thả về chậm 2 giây.'],
-  ['Nhón bắp chân đứng','Standing Calf Raise','2 × 15','45s','Thở ra khi nhón lên','','Nhón cao hết cỡ, giữ 1 giây, hạ chậm.'],
-  ['Plank nghiêng','Side Plank','2 × 20–30s /bên','45s','Thở đều 4–6, không nín','','Khuỷu tay dưới vai, người thành một đường thẳng từ đầu tới chân.']]},
- {d:'T4', t:'cardio', name:'Cardio Zone 2', focus:'Tim mạch, giãn cơ', min:40, ex:[
-  ['Đi bộ dốc máy chạy','Dốc 6–10%, 5–5,5 km/h, hoặc đạp xe','25–30′','','Thở mũi được suốt buổi là đúng Zone 2','','Không vịn tay vào máy; nói chuyện được thành câu là đúng cường độ.'],
-  ['Giãn cơ và mobility','Mèo–bò, mở ngực, giãn cơ gập hông, xoay cột sống nằm','10′','','Thở ra khi vào sâu tư thế','','Mỗi động tác khoảng 1 phút, không ép tới đau.'],
-  ['Thở 4–6','Hạ nhịp tim cuối buổi','5′','','Ngồi thẳng lưng','','']]},
- {d:'T5', t:'lift', name:'Thân trên B', focus:'Lưng, ngực dốc, vai sau', min:42, ex:[
-  ['Đẩy ngực dốc tạ đơn','Incline Dumbbell Press · ghế 30°','3 × 8–12','90s','Thở ra khi đẩy tạ lên','','Hạ tạ ngang ngực trên, đẩy chếch lên trên, không khoá cứng khuỷu tay.'],
-  ['Chèo tạ đơn 1 tay','One-arm Dumbbell Row','3 × 10 /bên','60s','Thở ra khi kéo tạ lên','','Tay và gối cùng bên chống ghế, lưng phẳng; kéo khuỷu tay về phía hông, hạ tạ chậm 2 giây.'],
-  ['Kéo xô tay hẹp','Close-grip Pulldown','3 × 10–12','75s','Thở ra khi kéo xuống','','Kéo tay cầm về ngực trên, ép bả vai xuống và ra sau.'],
-  ['Dang tạ ngang','Lateral Raise','3 × 12–15','60s','Thở ra khi nâng tạ','','Khuỷu hơi cong, nâng tạ tới ngang vai, không nhún vai.'],
-  ['Kéo cáp mặt','Face Pull','2 × 15','60s','Thở ra khi kéo về','','Dây cáp ngang mặt, kéo về phía trán, tách hai tay ra hai bên tai.'],
-  ['Pallof press','Core chống xoay','2 × 10 /bên','45s','Thở ra khi đẩy cáp ra','','Đứng nghiêng với máy cáp, đẩy tay thẳng ra trước, giữ thân không bị kéo xoay.']]},
- {d:'T6', t:'lift', name:'Thân dưới B', focus:'Đùi sau, mông', min:42, ex:[
-  ['Đạp đùi máy','Leg Press','3 × 12','90s','Thở ra khi đạp lên','Gối hạ khoảng 90°, không ép đùi sát bụng','Chân rộng bằng vai, cả bàn chân áp bàn đạp.'],
-  ['Kéo cáp giữa hai chân','Cable Pull-through','3 × 12','75s','Thở ra khi đẩy hông tới','','Quay lưng về máy, dây cáp giữa hai chân; đẩy hông ra sau rồi siết mông đứng thẳng.'],
-  ['Bước bục tạ đơn','Dumbbell Step-up','2 × 10 /chân','75s','Thở ra khi bước lên','','Bục cao ngang gối, đạp gót chân trên để bước lên, không nhún chân dưới.'],
-  ['Đá đùi trước máy','Leg Extension','3 × 12–15','60s','Thở ra khi đá lên','','Đá thẳng gối, giữ 1 giây trên đỉnh, hạ chậm.'],
-  ['Nhón bắp chân ngồi','Seated Calf Raise','2 × 15','45s','Thở ra khi nhón lên','','Đệm đặt trên đùi, nhón hết cỡ rồi hạ sâu, chậm.'],
-  ['Bird dog','Core chống xoay','2 × 8 /bên','45s','Thở ra khi duỗi tay chân','','Chống tay và gối, duỗi tay chân đối diện thành một đường thẳng, hông không xoay.']]},
- {d:'T7', t:'cardio', name:'Cardio nhẹ', focus:'Đi bộ hoặc đạp xe ngoài trời, tuỳ chọn', min:35, ex:[
-  ['Đi bộ nhanh hoặc đạp xe','Zone 2 ngoài trời','30–40′','','Thở mũi, nói chuyện được thành câu','',''],
-  ['Thở khung sườn 360°','Thả lỏng cuối buổi','3′','','Hai tay ôm sườn dưới','','']]},
- {d:'CN', t:'rest', name:'Nghỉ', focus:'Không tập gym, chỉ thở theo lịch', min:0, ex:[]}
+ {d:'T2', t:'lift', name:'Tạ nhẹ A', focus:'Lưng, ngực, đùi', min:30, ex:LA},
+ {d:'T3', t:'cardio', name:'Đi bộ nhẹ', focus:'Đi bộ đường bằng, giãn cơ nhẹ', min:30, ex:WALK},
+ {d:'T4', t:'lift', name:'Tạ nhẹ B', focus:'Lưng, vai, chân', min:30, ex:LB},
+ {d:'T5', t:'cardio', name:'Đi bộ nhẹ', focus:'Đi bộ đường bằng, giãn cơ nhẹ', min:30, ex:WALK},
+ {d:'T6', t:'lift', name:'Tạ nhẹ A', focus:'Lưng, ngực, đùi', min:30, ex:LA},
+ {d:'T7', t:'cardio', name:'Đi bộ thong thả', focus:'Tuỳ chọn, ngoài trời', min:25, ex:[
+  ['Đi bộ thong thả', 'Ngoài trời, đường bằng', '20–30′', '', 'Thở mũi, nói chuyện được thành câu', '', 'Đi chậm, mệt thì về sớm.']]},
+ {d:'CN', t:'rest', name:'Nghỉ', focus:'Không tập, chỉ thở theo lịch', min:0, ex:[]}
 ];
 const PROG = [
-  ['Làm quen', 'Nhẹ: làm xong còn dư ~4 rep', 'RPE 6 · 2–3 hiệp · học kỹ thuật và nhịp thở 2 thì, ghi lại mức tạ'],
-  ['Tăng dần', 'Vừa: còn dư ~3 rep', 'RPE 7 · 3 hiệp · đủ rep tối đa ở cả 3 hiệp thì tăng tạ nhỏ nhất'],
-  ['Khá nặng', 'Khá nặng: còn dư ~2 rep', 'RPE 8 · 3 hiệp · vẫn phải thở êm'],
-  ['Giảm tải', 'Giảm tải: giữ mức tạ tuần 3', '2 hiệp · cho cơ và dạ dày hồi phục; tuần sau lặp lại với tạ mới']
+  ['Rất nhẹ', 'Rất nhẹ: làm xong còn dư 5–6 rep', '2 hiệp · mức tạ nhẹ nhất · học động tác và nhịp thở, app tự ghi mức tạ'],
+  ['Nhẹ', 'Nhẹ: còn dư khoảng 5 rep', '2 hiệp · tăng 1 nấc tạ nếu tuần trước bụng êm'],
+  ['Nhẹ – vừa', 'Nhẹ–vừa: còn dư khoảng 4 rep', '2 hiệp · vẫn thở êm, bụng mềm'],
+  ['Giữ mức', 'Giữ mức tạ tuần 3', '2 hiệp · cho cơ và bụng nghỉ, hết tuần này mới tính nâng cường độ']
 ];
 const SAFE = [
-  ['minus', 'red', 'Phải nín thở mới đẩy nổi rep cuối', 'Tạ quá nặng, giảm 10%'],
-  ['minus', 'red', 'Tức hoặc quặn vùng thượng vị', 'Dừng hiệp, thở SOS 2–3 nhịp, đổi bài nhẹ hơn hoặc dừng buổi'],
-  ['minus', 'red', 'Không tập gập bụng', 'Crunch, sit-up, nâng chân treo xà, Russian twist'],
-  ['minus', 'red', 'Không nằm sấp đè bụng', 'Máy cuốn đùi nằm, chèo tựa ngực, ghế dốc đầu thấp, đẩy tạ tối đa'],
-  ['okc', 'green', 'Core thay thế', 'Dead bug, bird dog, plank nghiêng, Pallof press'],
-  ['okc', 'green', 'Tập lúc bụng nhẹ', 'Uống từng ngụm nhỏ; không uống nước có ga, cà phê đặc lúc đói']
+  ['minus', 'red', 'Bụng đau như bị cứa', 'Dừng bài đó ngay, ngồi nghỉ, thở 4–6. Bấm “Tức bụng · bỏ bài” để app ghi lại'],
+  ['minus', 'red', 'Tức hoặc đầy vùng trên rốn', 'Dừng hiệp, thở SOS 2–3 nhịp, đi bộ chậm vài phút. Chưa đỡ thì nghỉ buổi đó'],
+  ['minus', 'red', 'Không gồng bụng, không nín thở', 'Thở ra đều khi dùng lực. Phải gồng mới nâng nổi là tạ quá nặng'],
+  ['minus', 'red', 'Tạm bỏ các bài ép bụng', 'Hít đất, plank, gập bụng, nâng chân, squat hoặc deadlift có tạ, đạp đùi máy, chạy, nhảy'],
+  ['minus', 'red', 'Không nằm sấp, không tì bụng', 'Máy cuốn đùi nằm, ghế chèo tì ngực, mọi đệm tì vào bụng'],
+  ['minus', 'red', 'Trước buổi tập tránh', 'Sữa, nước có ga, cà phê đặc, pre-workout, thực phẩm bổ sung'],
+  ['minus', 'red', 'Không tự uống thuốc giảm đau', 'Nhóm NSAID (ibuprofen, aspirin…) dễ hại dạ dày. Đau cơ thì nghỉ, chườm ấm'],
+  ['okc', 'green', 'Tập lúc bụng đã nhẹ', 'Cách bữa chính 2–3 tiếng. Sáng đói cồn cào thì ăn nhẹ món dễ tiêu trước khoảng 45 phút; uống từng ngụm nước nhỏ'],
+  ['okc', 'green', 'Sau bữa tối', 'Đi bộ chậm 10–15 phút, không nằm ngay']
 ];
 
 /* ---------- Tuần tập ---------- */
@@ -665,11 +655,12 @@ const wk4 = () => (weekNo() - 1) % 4;
 
 /* ---------- Lịch trong ngày ---------- */
 function todayItems(d) {
-  const g = W[gidx(d)], list = [];
-  if (g.t !== 'rest') list.push({ t: '06:30', k: 'gym', c: 'orange', title: g.t === 'lift' ? 'Gym · ' + g.name : g.name,
+  const g = W[gidx(d)], list = [], rest = g.t === 'rest';
+  if (!rest) list.push({ t: '06:30', k: 'gym', c: 'orange', title: g.t === 'lift' ? 'Gym · ' + g.name : g.name,
     sub: (g.t === 'lift' ? g.ex.length + ' bài · ' : g.focus + ' · ') + '~' + g.min + ' phút', act: 'ses/' + gidx(d) });
   list.push(
-    { t: '07:15', k: 'b', c: 'teal', title: 'Thở 4–6 sau tập', sub: '3–5 phút · hạ nhịp tim trước khi ăn sáng', act: 'pacer/r46/5' },
+    { t: '07:15', k: 'b', c: 'teal', title: rest ? 'Thở 4–6 buổi sáng' : 'Thở 4–6 sau tập',
+      sub: rest ? '3–5 phút · trước khi ăn sáng' : '3–5 phút · hạ nhịp tim trước khi ăn sáng', act: 'pacer/r46/5' },
     { t: '12:30', k: 'b', c: 'teal', title: 'Thở 4–6 sau bữa trưa', sub: '5 phút · ngồi tựa lưng nhẹ', act: 'pacer/r46/5' },
     { t: '21:30', k: 'b', c: 'blue', title: 'Thở khung sườn 360°', sub: '3 phút · cách bữa tối ít nhất 2 tiếng', act: 'pacer/rib/3' },
     { t: '22:45', k: 'b', c: 'indigo', title: 'Thở 4–6 trước khi ngủ', sub: '5–10 phút · nằm ngửa hoặc nghiêng trái', act: 'pacer/r46/10' });
@@ -702,6 +693,38 @@ function sleepAns(v) {
   renderHome();
 }
 
+/* ---------- Nhật ký buổi tập (cho trang Tiến độ) ---------- */
+// sess: [{ t, k: 'breath' | 'gym' | 'sos', title, min, cyc?, feel?, hr?, sig?, si?, part?, skip? }]
+function addSess(o) {
+  const a = S.get('sess', []);
+  a.push(Object.assign({ t: now().getTime() }, o));
+  if (a.length > 500) a.splice(0, a.length - 500);
+  S.set('sess', a);
+  return a.length - 1;
+}
+function migrate() { // chuyển nhật ký của bản cũ sang 'sess'
+  if (S.get('sess') != null) return;
+  const a = [];
+  S.get('log', []).forEach(l => a.push({ t: l.t, k: 'breath', title: l.title, min: l.min, feel: l.feel, hr: l.hr, sig: l.sig }));
+  S.get('gymLog', []).forEach(l => a.push({ t: new Date(l.d + 'T07:00:00').getTime(), k: 'gym', si: l.si, title: 'Buổi tập', min: l.mins }));
+  S.get('sosLog', []).forEach(t => a.push({ t, k: 'sos', title: 'Thở SOS', min: .5 }));
+  a.sort((x, y) => x.t - y.t);
+  S.set('sess', a);
+}
+migrate();
+// Bài thở mở ngoài lịch: gần giờ một mục cùng loại (trong 90 phút) thì tự đánh dấu mục đó xong.
+function autoMark(mode) {
+  const d = now(), key = dk(d), done = S.get('done:' + key, []), m = d.getHours() * 60 + d.getMinutes();
+  let best = -1, bd = 91;
+  todayItems(d).forEach((it, i) => {
+    if (done.includes(i) || it.k !== 'b' || it.act.split('/')[1] !== mode) return;
+    const df = Math.abs(toMin(it.t) - m);
+    if (df < bd) { bd = df; best = i; }
+  });
+  if (best >= 0) markDone(key, best, true);
+}
+let sosBack = null;
+
 function renderHome() {
   const d = now(), h = d.getHours(), key = dk(d), items = todayItems(d), done = S.get('done:' + key, []);
   $('#hDate').textContent = `${WD[d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1} · ${pad(h)}:${pad(d.getMinutes())}`;
@@ -716,7 +739,7 @@ function renderHome() {
   } else {
     const it = items[ni], g = W[gidx(d)];
     if (it.k === 'gym') {
-      nx.innerHTML = `<div class="k c-orange">Gym · ${it.t}</div><div class="t">${g.name}</div><div class="s">${g.focus} · ${it.sub}</div>
+      nx.innerHTML = `<div class="k c-orange">Tập · ${it.t}</div><div class="t">${g.name}</div><div class="s">${g.focus} · ~${g.min} phút</div>
         ${g.t === 'lift' ? `<div class="l">${g.ex.map(e => e[0]).join(' · ')}</div>` : ''}
         <div class="btns"><button class="btn t-orange" onclick="go('${it.act}')">Xem bài</button><button class="btn orange" onclick="ua();startWorkout(${gidx(d)})">Bắt đầu</button></div>`;
     } else {
@@ -725,6 +748,7 @@ function renderHome() {
     }
   }
   $('#hCount').textContent = `${done.length}/${items.length} xong`;
+  $('#hIcs').hidden = !!S.get('ics');
   $('#hList').innerHTML = items.map((it, i) => {
     const on = done.includes(i);
     return `<div class="row ${on ? 'done' : ''}"><span class="tm"${i === ni ? ` style="color:var(--${it.c})"` : ''}>${it.t}</span>
@@ -746,9 +770,9 @@ function renderGym() {
   $('#gKick').textContent = `Tuần ${w + 1}/4 · ${PROG[w][0]}`;
   const tg = $('#gToday');
   if (g.t === 'rest') {
-    tg.innerHTML = `<div class="k c-indigo">Hôm nay · Chủ Nhật</div><div class="t">Nghỉ</div><div class="s">Không tập gym. Vẫn thở theo lịch 12:30, 21:30, 22:45.</div>`;
+    tg.innerHTML = `<div class="k c-indigo">Hôm nay · Chủ Nhật</div><div class="t">Nghỉ</div><div class="s">Không tập. Vẫn thở theo lịch trong ngày.</div>`;
   } else {
-    tg.innerHTML = `<div class="k c-orange">Hôm nay · 06:30–07:15</div><div class="t">${g.name}</div>
+    tg.innerHTML = `<div class="k c-orange">Hôm nay · 06:30</div><div class="t">${g.name}</div>
       <div class="s">${g.focus}${g.t === 'lift' ? ' · ' + g.ex.length + ' bài' : ''} · ~${g.min} phút</div>
       <div class="btns"><button class="btn t-orange" onclick="go('ses/${gi}')">Xem bài</button><button class="btn orange" onclick="ua();startWorkout(${gi})">Bắt đầu</button></div>`;
   }
@@ -766,14 +790,14 @@ const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 function renderSes(i) {
   if (!(i >= 0 && i < 7)) i = gidx(now());
   const g = W[i], lift = g.t === 'lift';
-  $('#sKick').textContent = DAYFULL[i] + (g.t !== 'rest' ? ' · 06:30–07:15' : '');
+  $('#sKick').textContent = DAYFULL[i] + (g.t !== 'rest' ? ' · 06:30' : '');
   $('#sName').textContent = g.name;
   $('#sFocus').textContent = g.t === 'rest' ? g.focus : `${g.focus} · ~${g.min} phút`;
   $('#sStartWrap').hidden = g.t === 'rest';
   $('#sStart').textContent = i === gidx(now()) ? 'Bắt đầu buổi tập' : 'Tập buổi này ngay';
   $('#sStart').onclick = () => { ua(); startWorkout(i); };
   $('#sWarm').hidden = !lift;
-  $('#sEnd').hidden = !lift;
+  $('#sEnd').hidden = g.t === 'rest';
   $('#sListCap').textContent = lift ? 'Bài chính' : 'Nội dung';
   $('#sList').innerHTML = g.t === 'rest'
     ? `<div class="row"><span class="tx"><b>Nghỉ hoàn toàn</b><small>Ngủ đủ, đi bộ nhẹ nếu muốn. Vẫn thở theo lịch trong ngày.</small></span></div>`
@@ -845,7 +869,7 @@ function goBtn(l, c) { const b = $('#pGo'); b.textContent = l; b.className = 'rb
 function pText(ph) {
   $('#pPhase').textContent = ph === 0 ? 'Hít vào' : 'Thở ra';
   $('#pHint').textContent = ph === 0
-    ? (P.mode === 'rib' ? 'qua mũi · bụng và hai bên sườn cùng nở' : 'êm qua mũi · bụng phình tự nhiên')
+    ? (P.mode === 'rib' ? 'qua mũi · hai bên sườn nở ra, bụng phình nhẹ' : 'êm qua mũi · bụng phình nhẹ, không cố đẩy')
     : (P.mode === 'rib' ? 'khung sườn thu êm lại' : 'thật chậm · bụng xẹp từ từ');
 }
 function pLoop() {
@@ -874,13 +898,20 @@ function pPause() { P.run = false; cancelAnimationFrame(P.raf); goBtn('Tiếp t�
 function pToggle() { ua(); P.run ? pPause() : pStart(); }
 function pCancel() { stopAll(); openPacer(P.mode, P.dur / 60); }
 let LAST = null;
-function pFinish() { stopAll(); LAST = { title: pTitle(), min: Math.max(1, Math.round(P.el / 60)), cyc: P.cyc }; tone(false); go('check'); }
+function pFinish() {
+  stopAll(); tone(false);
+  const min = Math.max(1, Math.round(P.el / 60));
+  LAST = { title: pTitle(), min, cyc: P.cyc };
+  LAST.idx = addSess({ k: 'breath', title: LAST.title, min, cyc: P.cyc });
+  if (pending) { markDone(pending.key, pending.i, true); pending = null; } else autoMark(P.mode);
+  go('check');
+}
 $('#pRhythm').onclick = e => { const b = e.target.closest('button'); if (!b) return; const v = +b.dataset.v; S.set('rhythm', v); setSeg('#pRhythm', v); if (P.el > 0) P.pend = v; else P.outS = v; $('#pTitle').textContent = pTitle(); };
 $('#pDur').onclick = e => { const b = e.target.closest('button'); if (!b) return; P.dur = +b.dataset.v * 60; setSeg('#pDur', +b.dataset.v); $('#pSub').textContent = b.dataset.v + ' phút'; pTimes(); };
 
 /* ---------- SOS: thở dài sinh lý ---------- */
 const SOSP = [
-  { l: 'Hít sâu', h: 'một hơi qua mũi · bụng phình lên', s: 2, a: .42, b: .8 },
+  { l: 'Hít sâu', h: 'một hơi qua mũi · sườn và bụng nở nhẹ', s: 2, a: .42, b: .8 },
   { l: 'Hít bồi thêm', h: 'một hơi ngắn nữa qua mũi', s: 1, a: .8, b: 1 },
   { l: 'Thở ra thật chậm', h: 'dài qua miệng đến khi xẹp bụng', s: 7, a: 1, b: .42 }
 ];
@@ -920,7 +951,7 @@ function sosDone() {
   $('#sNum').textContent = ''; $('#sCycle').textContent = '3/3 nhịp';
   $$('#sSteps .row').forEach(r => { r.classList.toggle('cur', false); r.classList.add('ok'); });
   $('#sosEnd').hidden = false;
-  S.set('sosLog', [...S.get('sosLog', []), now().getTime()]);
+  addSess({ k: 'sos', title: 'Thở SOS', min: .5 });
 }
 
 /* ---------- Buổi tập gym ---------- */
@@ -962,13 +993,14 @@ function renderPlay() {
   const kg = WS.kg[e[0]] || 0, reps = WS.reps[e[0]] ?? p.reps;
   $('#wKg').textContent = kg ? fmtKg(kg) : '—';
   $('.st2').hidden = !lift;
+  $('.st2 .stp').hidden = /không tạ/.test(e[1]);
   $('#wRep').textContent = reps;
   $('#wRepL').textContent = p.unit === 'rep' ? 'Số rep' : 'Thời gian';
   $('#wRepU').textContent = (p.unit === 'rep' ? '' : p.unit) + p.per;
   const br = e[4] || '', rows = [];
   if (/^Thở ra khi /.test(br)) { rows.push(['Thở ra', br.replace(/^Thở ra /, '') + ', bằng miệng']); rows.push(['Hít vào', 'khi thả về, êm bằng mũi']); }
   else if (br) rows.push(['Nhịp thở', br]);
-  if (lift) rows.push(['Bụng', 'gồng nhẹ 20–30%, không nín thở']);
+  if (lift) rows.push(['Bụng', 'mềm, không gồng, không nín thở']);
   $('#wBreath').innerHTML = rows.map(r => `<div class="row kv"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
   const dn = WS.done[WS.ei] || [], unitS = p.unit === 'rep' ? '' : (p.unit === 'giây' ? 's' : '′');
   $('#wSets').innerHTML = Array.from({ length: p.sets }, (_, k) => {
@@ -979,7 +1011,6 @@ function renderPlay() {
   }).join('');
   $('#wHowWrap').hidden = !(e[6] || e[5]);
   $('#wHow').innerHTML = (e[6] || '') + (e[5] ? `<div class="exw" style="font-size:15px;margin-top:6px">${e[5]}</div>` : '');
-  $('#wHeavy').hidden = !lift;
   const last = WS.set >= p.sets - 1 && WS.ei >= g.ex.length - 1;
   $('#wDone').textContent = last ? 'Xong buổi tập' : 'Xong hiệp';
 }
@@ -993,11 +1024,15 @@ function repAdj(dir) {
   WS.reps[e[0]] = Math.max(1, r + dir * (p.unit === 'giây' ? 5 : 1));
   renderPlay();
 }
-function heavy() {
-  const e = W[WS.si].ex[WS.ei], k = WS.kg[e[0]] || 0;
-  S.set('heavy', S.get('heavy', 0) + 1);
-  if (k) { WS.kg[e[0]] = Math.max(0, Math.round(k * 0.9 * 2) / 2); renderPlay(); toast(`Đã giảm còn ${fmtKg(WS.kg[e[0]])} kg. Thở ra đều khi dùng lực.`); }
-  else toast('Giảm tạ khoảng 10% cho hiệp sau, thở ra đều khi dùng lực.');
+function stomach() {
+  if (!confirm('Thấy tức hoặc đau bụng? App sẽ bỏ bài này, chuyển sang bài sau và ghi lại để theo dõi.')) return;
+  const g = W[WS.si], e = g.ex[WS.ei];
+  S.set('stLog', [...S.get('stLog', []), { t: now().getTime(), ex: e[0] }]);
+  WS.skip = (WS.skip || 0) + 1;
+  if (WS.ei >= g.ex.length - 1) return finishWorkout();
+  WS.ei++; WS.set = 0; WS.next = null;
+  renderPlay(); scrollTo(0, 0);
+  toast('Đã bỏ bài. Còn tức thì dừng buổi và thở SOS.');
 }
 function setDone() {
   ua();
@@ -1012,15 +1047,18 @@ function setDone() {
   else { WS.ei = WS.next.ei; WS.set = WS.next.set; WS.next = null; renderPlay(); scrollTo(0, 0); }
 }
 function finishWorkout() {
-  const mins = Math.round((Date.now() - WS.t0) / 60000), d = now();
-  S.set('gymLog', [...S.get('gymLog', []), { d: dk(d), si: WS.si, mins }]);
+  const mins = Math.max(1, Math.round((Date.now() - WS.t0) / 60000)), d = now();
+  addSess({ k: 'gym', si: WS.si, title: W[WS.si].name, min: mins, skip: WS.skip || 0 });
   if (WS.si === gidx(d)) markDone(dk(d), 0, true);
   WS = null;
   toast(`Xong buổi tập (${mins} phút). Giờ thở 4–6 để hạ nhịp tim.`);
   go('pacer/r46/5');
 }
 function endWorkout() {
-  if (WS && Object.keys(WS.done).length && !confirm('Kết thúc buổi tập giữa chừng?')) return;
+  if (WS && Object.keys(WS.done).length) {
+    if (!confirm('Kết thúc buổi tập giữa chừng?')) return;
+    addSess({ k: 'gym', si: WS.si, title: W[WS.si].name, min: Math.max(1, Math.round((Date.now() - WS.t0) / 60000)), part: 1, skip: WS.skip || 0 });
+  }
   WS = null; go('gym');
 }
 
@@ -1089,13 +1127,105 @@ function hrDelta() {
 }
 $('#cHr0').oninput = hrDelta; $('#cHr1').oninput = hrDelta;
 function saveCheck() {
-  const L = LAST || { title: 'Thở 4–6', min: 5, cyc: 30 };
-  S.set('log', [...S.get('log', []), { t: now().getTime(), title: L.title, min: L.min, feel,
-    hr: [parseInt($('#cHr0').value) || null, parseInt($('#cHr1').value) || null], sig: $$('.cSig').map(s => s.checked) }]);
-  if (pending) markDone(pending.key, pending.i, true);
+  const a = S.get('sess', []), s = LAST && a[LAST.idx];
+  if (s) {
+    s.feel = feel;
+    s.hr = [parseInt($('#cHr0').value) || null, parseInt($('#cHr1').value) || null];
+    s.sig = $$('.cSig').map(x => x.checked);
+    S.set('sess', a);
+  }
   pending = null; LAST = null;
   toast('Đã lưu');
   go(lastTab);
+}
+
+/* ---------- Tiến độ ---------- */
+const SD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+const dayAt = (m, i) => { const x = new Date(m); x.setDate(m.getDate() + i); return x; };
+function weekRange(m) {
+  const e = dayAt(m, 6);
+  return m.getMonth() === e.getMonth() ? `${m.getDate()}–${e.getDate()} tháng ${e.getMonth() + 1}`
+    : `${m.getDate()} tháng ${m.getMonth() + 1} – ${e.getDate()} tháng ${e.getMonth() + 1}`;
+}
+function renderProg() {
+  const d = now(), m = monday(d), t0 = m.getTime(), t1 = dayAt(m, 7).getTime(), w = wk4(), gi = gidx(d);
+  const all = S.get('sess', []), wk = all.filter(s => s.t >= t0 && s.t < t1);
+  const isLift = s => s.k === 'gym' && !s.part && W[s.si] && W[s.si].t === 'lift';
+  $('#prKick').textContent = `Tuần ${weekNo()} · ${weekRange(m)}`;
+
+  // Ba con số của tuần
+  const bm = wk.filter(s => s.k !== 'gym').reduce((a, s) => a + (s.min || 0), 0);
+  const hr = wk.filter(s => s.hr && s.hr[0] && s.hr[1]).map(s => s.hr[1] - s.hr[0]);
+  const av = hr.length ? Math.round(hr.reduce((a, b) => a + b, 0) / hr.length) : null;
+  $('#prStats').innerHTML = `<div><b>${Math.round(bm)}<em>phút</em></b><small>Thở tuần này</small></div>
+    <div><b class="${av != null && av <= -3 ? 'c-green' : ''}">${av == null ? '—' : (av < 0 ? '−' : av > 0 ? '+' : '') + Math.abs(av) + '<em>bpm</em>'}</b><small>${av == null ? 'Chưa đo nhịp tim' : 'Nhịp tim sau thở'}</small></div>
+    <div><b>${wk.filter(isLift).length}/3</b><small>Buổi tạ</small></div>`;
+
+  // Phút thở mỗi ngày so với mục tiêu của tuần
+  const goal = [13, 18, 20, 20][w], days = [0, 1, 2, 3, 4, 5, 6].map(i => {
+    const a = dayAt(m, i).getTime(), b = dayAt(m, i + 1).getTime();
+    return all.filter(s => s.k !== 'gym' && s.t >= a && s.t < b).reduce((x, s) => x + (s.min || 0), 0);
+  });
+  const top = Math.max(goal * 1.15, ...days), H = 128;
+  $('#prAvg').textContent = `Hôm nay ${Math.round(days[gi])}/${goal} phút`;
+  $('#prChart').innerHTML = `<div class="goal" style="bottom:${22 + Math.round(goal / top * H)}px"><span>Mục tiêu ${goal} phút</span></div>` +
+    days.map((v, i) => `<div class="b"><i style="height:${v > 0 ? Math.max(4, Math.round(v / top * H)) + 'px' : '3px;opacity:.3'}"></i><span class="${i === gi ? 'today' : ''}">${SD[(i + 1) % 7]}</span></div>`).join('');
+
+  // Giấc ngủ: tuần này và tuần trước
+  const sl = S.get('sleep', {});
+  const cnt = base => { let y = 0, n = 0; for (let i = 0; i < 7; i++) { const v = sl[dk(dayAt(base, i))]; if (v === 1) y++; if (v === 0) n++; } return [y, n]; };
+  $('#prSleep').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => {
+    const v = sl[dk(dayAt(m, i))];
+    return `<div><span>${SD[(i + 1) % 7]}</span><i class="${v === 1 ? 'y' : v === 0 ? 'n' : ''}"></i></div>`;
+  }).join('');
+  const [y, n] = cnt(m), [py, pn] = cnt(dayAt(m, -7));
+  $('#prSleepN').textContent = y + n ? `Tỉnh sớm ${y}/${y + n} đêm` : '';
+  $('#prSleepF').textContent = py + pn ? `Tuần trước: tỉnh sớm ${py}/${py + pn} đêm.` : 'Mỗi sáng trả lời câu hỏi giấc ngủ ở màn hình Hôm nay.';
+
+  // Bụng khi tập: quyết định có tăng tạ tuần sau hay không
+  const st = S.get('stLog', []).filter(x => x.t >= t0 && x.t < t1).length, sos = wk.filter(s => s.k === 'sos').length;
+  $('#prGut').innerHTML = `<div class="row"><span class="tx"><b>Tức bụng khi tập</b></span><span class="val">${st} lần</span></div>
+    <div class="row"><span class="tx"><b>Thở SOS</b></span><span class="val">${sos} lần</span></div>`;
+  $('#prGutF').textContent = st ? 'Tuần này có lúc tức bụng: tuần sau giữ nguyên mức tạ, bỏ bài gây tức.'
+    : wk.some(isLift) ? 'Chưa lần nào tức bụng. Giữ được hết tuần thì tuần sau tăng 1 nấc tạ.'
+    : 'Trong buổi tập, thấy khó chịu thì bấm “Tức bụng · bỏ bài”, app sẽ đếm ở đây.';
+
+  // Mức tạ đã lưu
+  const kg = S.get('kg', {}), seen = new Set(), rows = [];
+  W.forEach(g => g.t === 'lift' && g.ex.forEach(e => {
+    if (seen.has(e[0])) return; seen.add(e[0]);
+    if (!(kg[e[0]] > 0)) return;
+    rows.push(`<div class="row"><span class="tx"><b>${e[0]}</b><small>${W.filter(x => x.ex.includes(e)).map(x => x.d).join(', ')} · ${e[2]}</small></span><span class="val">${fmtKg(kg[e[0]])} kg</span></div>`);
+  }));
+  $('#prKg').innerHTML = rows.join('') || '<div class="pad" style="font-size:15px;color:var(--label2)">Chưa có. Mức tạ tự lưu khi bấm “Xong hiệp” trong buổi tập.</div>';
+
+  // 15 buổi gần nhất
+  $('#prLogN').textContent = all.length ? `${all.length} buổi` : '';
+  $('#prLog').innerHTML = all.slice(-15).reverse().map(s => {
+    const x = new Date(s.t), ex = [`${SD[x.getDay()]} ${x.getDate()}/${x.getMonth() + 1} · ${pad(x.getHours())}:${pad(x.getMinutes())}`];
+    if (s.part) ex.push('dừng giữa chừng');
+    if (s.skip) ex.push(`bỏ ${s.skip} bài`);
+    if (s.hr && s.hr[0] && s.hr[1]) { const dl = s.hr[1] - s.hr[0]; ex.push(`nhịp tim ${dl < 0 ? '−' : '+'}${Math.abs(dl)}`); }
+    if (s.feel >= 0) ex.push(['nhẹ bụng', 'bình thường', 'hơi choáng'][s.feel]);
+    const c = s.k === 'gym' ? 'orange' : s.k === 'sos' ? 'red' : /sườn/.test(s.title) ? 'blue' : 'teal';
+    return `<div class="row"><span class="sq bg-${c}">${ico(s.k === 'gym' ? 'dumb' : 'wind')}</span><span class="tx"><b>${s.title}</b><small>${ex.join(' · ')}</small></span><span class="val">${s.k === 'sos' ? '30 giây' : s.min + ' phút'}</span></div>`;
+  }).join('') || '<div class="pad" style="font-size:15px;color:var(--label2)">Chưa có buổi nào. Tập xong một bài thở hoặc một buổi tập sẽ hiện ở đây.</div>';
+
+  // Lộ trình thở 4 tuần
+  const RD = [['Tạo thói quen', 'Thở 4–6: 5 phút × 2 lần/ngày · khung sườn 3 phút buổi tối'],
+    ['Kéo dài thở ra', '5 phút sáng + 8–10 phút tối · nâng dần lên 4–7 hoặc 4–8'],
+    ['Thành phản xạ (tuần 3–4)', '10 phút tối · dùng khi nghỉ giữa hiệp, khi tỉnh sớm · SOS ngay khi chớm bực']];
+  const ri = Math.min(2, w);
+  $('#prRoad').innerHTML = RD.map((r, i) => `<div class="row top"><span class="wkn ${i === ri ? 'cur tl' : ''}">${i + 1}</span><span class="tx"><b>${r[0]}</b><small>${r[1]}</small></span>${i === ri ? '<span class="tag" style="background:var(--teal-t);color:var(--teal)">Tuần này</span>' : ''}</div>`).join('');
+}
+
+/* ---------- Nhắc giờ (app Lịch trên iPhone) ---------- */
+function copyIcs() {
+  const u = new URL('nhac-lich.ics', location.href).href;
+  const ok = () => toast('Đã sao chép. Mở Safari, dán link rồi chọn Thêm tất cả.');
+  S.set('ics', 1);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u).then(ok, () => prompt('Sao chép link này:', u));
+  else prompt('Sao chép link này:', u);
 }
 
 /* ---------- Cài đặt ---------- */
@@ -1124,7 +1254,15 @@ function stopAll() {
   wake(false);
 }
 function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
-function closeFull() { stopAll(); go(lastTab); }
+function closeFull() {
+  if (cur === 'pacer' && P.el >= 60 && P.cs < P.dur) addSess({ k: 'breath', title: pTitle(), min: Math.round(P.el / 60), cyc: P.cyc, part: 1 });
+  stopAll();
+  if (cur === 'sos' && sosBack === 'play' && WS) {
+    if (WS.next) { WS.ei = WS.next.ei; WS.set = WS.next.set; WS.next = null; }
+    go('play'); return;
+  }
+  go(lastTab);
+}
 function route() {
   const parts = (decodeURIComponent(location.hash.slice(1)) || 'home').split('/');
   let id = parts[0];
@@ -1132,12 +1270,14 @@ function route() {
   if (!el || !el.classList.contains('screen')) id = 'home';
   stopAll();
   cur = id;
+  if (id !== 'pacer' && id !== 'check') pending = null;
+  if (id !== 'sos') sosBack = null;
   if (TAB[id] && id !== 'ses' && id !== 'settings') lastTab = id;
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   document.body.classList.toggle('full', FULL.has(id));
   $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === TAB[id]));
   const R2 = {
-    home: renderHome, gym: renderGym, settings: renderSettings,
+    home: renderHome, gym: renderGym, settings: renderSettings, prog: renderProg,
     ses: () => renderSes(parts[1] != null ? +parts[1] : gidx(now())),
     pacer: () => openPacer(parts[1] || 'r46', +(parts[2] || 5), parts[3] === 'auto'),
     sos: openSos, play: () => openPlay(parts), rest: () => openRest(parts),
