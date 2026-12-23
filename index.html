@@ -1,423 +1,1160 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#F2F2F7" id="metaTheme">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hít Thở">
-<title>Hít Thở — MOCKUP</title>
+<title>Hít Thở</title>
+<script>
+(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('hitho-theme')||'auto';
+if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
 <style>
-:root{
-  --bg:#0b1020; --surface:#141a2e; --surface2:#1b2340; --line:#253055;
-  --text:#e8ecf8; --muted:#8e98b8; --faint:#5b6587;
-  --mint:#5eead4; --mint-d:#2dd4bf; --mint-soft:rgba(94,234,212,.12);
-  --sky:#7dd3fc; --sky-soft:rgba(125,211,252,.12);
-  --violet:#a78bfa; --violet-soft:rgba(167,139,250,.14);
-  --sos:#fb7185; --sos-d:#e11d48; --sos-soft:rgba(251,113,133,.14);
-  --amber:#fbbf24; --amber-soft:rgba(251,191,36,.13);
-  --r:20px;
-}
+:root,[data-theme=light]{color-scheme:light;
+  --bg:#F2F2F7;--cell:#FFFFFF;--cell-h:#E5E5EA;--fill:rgba(118,118,128,.12);
+  --sep:rgba(60,60,67,.2);--label:#000;--label2:rgba(60,60,67,.6);--label3:rgba(60,60,67,.3);
+  --blue:#007AFF;--teal:#1597B0;--orange:#F28C00;--red:#FF3B30;--green:#34C759;--indigo:#5856D6;
+  --teal-t:rgba(21,151,176,.13);--orange-t:rgba(255,149,0,.15);--red-t:rgba(255,59,48,.12);
+  --green-t:rgba(52,199,89,.16);--indigo-t:rgba(88,86,214,.12);--blue-t:rgba(0,122,255,.1);
+  --bar:rgba(249,249,249,.92);--knob:#fff;--swoff:rgba(120,120,128,.16)}
+[data-theme=dark]{color-scheme:dark;
+  --bg:#000;--cell:#1C1C1E;--cell-h:#2C2C2E;--fill:rgba(118,118,128,.24);
+  --sep:rgba(84,84,88,.6);--label:#fff;--label2:rgba(235,235,245,.6);--label3:rgba(235,235,245,.3);
+  --blue:#0A84FF;--teal:#40C8E0;--orange:#FF9F0A;--red:#FF453A;--green:#30D158;--indigo:#5E5CE6;
+  --teal-t:rgba(64,200,224,.16);--orange-t:rgba(255,159,10,.2);--red-t:rgba(255,69,58,.2);
+  --green-t:rgba(48,209,88,.2);--indigo-t:rgba(94,92,230,.24);--blue-t:rgba(10,132,255,.2);
+  --bar:rgba(22,22,24,.9);--knob:#636366;--swoff:rgba(120,120,128,.32)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
-body{min-height:100vh;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
-.screen{display:none;padding:18px 18px 24px;max-width:480px;margin:0 auto}
+html{background:var(--bg);touch-action:manipulation}
+body{background:var(--bg);color:var(--label);font:17px/1.29 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
+body.full{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{display:block}
+[hidden]{display:none!important}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.screen{display:none;max-width:540px;margin:0 auto;padding-bottom:24px}
 .screen.on{display:block}
-.mock{position:fixed;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;font-size:10px;font-weight:700;letter-spacing:.08em;background:var(--amber);color:#1a1300;padding:2px 7px;border-radius:6px}
-h1{font-size:28px;font-weight:750;letter-spacing:-.02em}
-h2{font-size:17px;font-weight:700;margin:22px 0 10px}
-.sub{color:var(--muted);font-size:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.row{display:flex;align-items:center;gap:12px}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;padding:4px 10px;border-radius:99px;background:var(--mint-soft);color:var(--mint)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;font:inherit;font-weight:700;font-size:16px;padding:15px;width:100%;cursor:pointer}
-.btn.primary{background:var(--mint);color:#04201c}
-.btn.ghost{background:var(--surface2);color:var(--text)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
-.avatar{width:40px;height:40px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:19px}
 
-/* SOS */
-.sos{position:relative;overflow:hidden;background:linear-gradient(135deg,#3a1424,#1f1530);border:1px solid rgba(251,113,133,.35);border-radius:24px;padding:18px;display:flex;align-items:center;gap:16px;cursor:pointer}
-.sos .dot{flex:none;width:64px;height:64px;border-radius:50%;background:var(--sos);display:grid;place-items:center;font-weight:850;font-size:17px;color:#fff;box-shadow:0 0 0 8px rgba(251,113,133,.15),0 0 0 16px rgba(251,113,133,.07);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(251,113,133,.18),0 0 0 24px rgba(251,113,133,.05)}}
-.sos b{font-size:17px;display:block}
-.sos span{color:#f5b8c4;font-size:13px}
+/* large title */
+.lthead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 20px 0}
+.lthead.tight{padding-top:0}
+.kick{font-size:13px;font-weight:600;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;margin-bottom:1px}
+.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.01em}
+.lsub{font-size:15px;color:var(--label2);margin-top:2px}
+.hbtns{display:flex;gap:10px;padding-bottom:5px}
+.cbtn{width:34px;height:34px;border-radius:50%;background:var(--fill);color:var(--blue);display:grid;place-items:center}
+.cbtn .ic{width:19px;height:19px}
+.backbar{padding:6px 8px 0}
+.back{display:flex;align-items:center;gap:5px;color:var(--blue);font-size:17px;padding:6px 8px}
+.bk{width:12px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
-/* next up */
-.next{background:linear-gradient(150deg,#123a3a,#14203a);border:1px solid rgba(94,234,212,.3)}
-.next .t{font-size:13px;color:var(--mint);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.next .n{font-size:21px;font-weight:750;margin:4px 0 2px}
+/* sections, lists */
+.sec{margin:24px 16px 0}
+.sec.s{margin-top:14px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 8px}
+.sh h2{font-size:22px;line-height:28px;font-weight:700}
+.sh span{font-size:15px;color:var(--label2)}
+.cap{font-size:13px;color:var(--label2);text-transform:uppercase;margin:0 16px 7px;letter-spacing:.01em}
+.foot{font-size:13px;line-height:1.38;color:var(--label2);margin:7px 16px 0}
+.grp{background:var(--cell);border-radius:12px;overflow:hidden}
+.pad{padding:14px 16px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;min-height:44px;position:relative;width:100%}
+.grp>.row+.row:before{content:"";position:absolute;top:0;right:0;left:var(--in,16px);border-top:.5px solid var(--sep)}
+a.row:active,button.row:active,.row>a.tx:active{opacity:.6}
+.row.top{align-items:flex-start}
+.tx{flex:1;min-width:0;display:block}
+.tx b{display:block;font-weight:400}
+.tx small{display:block;font-size:13px;line-height:1.3;color:var(--label2);margin-top:2px}
+.b6{font-weight:600!important}
+.val{color:var(--label2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chev{width:8px;height:13px;flex:none;fill:none;stroke:var(--label3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sq{flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:#fff}
+.sq .ic{width:18px;height:18px;stroke-width:2.2}
+.bg-teal{background:var(--teal)}.bg-orange{background:var(--orange)}.bg-red{background:var(--red)}
+.bg-indigo{background:var(--indigo)}.bg-blue{background:var(--blue)}.bg-green{background:var(--green)}
+.c-teal{color:var(--teal)}.c-orange{color:var(--orange)}.c-red{color:var(--red)}
+.c-indigo{color:var(--indigo)}.c-blue{color:var(--blue)}.c-green{color:var(--green)}
+.kv .k{width:76px;flex:none;color:var(--label2);font-size:15px}
+.kv .v{flex:1;font-size:15px}
 
-/* timeline */
-.tl{display:flex;flex-direction:column;gap:8px}
-.tl .it{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.tl .time{width:48px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
-.tl .main{flex:1}
-.tl .main b{display:block;font-size:15px}
-.tl .main small{color:var(--muted);font-size:12.5px}
-.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--faint);flex:none;display:grid;place-items:center;font-size:14px;font-weight:900}
-.done .chk{background:var(--mint);border-color:var(--mint);color:#04201c}
-.done .main b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
-.now{border-color:var(--mint)!important;box-shadow:0 0 0 3px var(--mint-soft)}
-.now .time{color:var(--mint)}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 16px;border-radius:12px;font-size:17px;font-weight:600;color:#fff;background:var(--blue);text-align:center}
+.btn:active{opacity:.7}
+.btn.orange{background:var(--orange)}.btn.teal{background:var(--teal)}.btn.red{background:var(--red)}.btn.indigo{background:var(--indigo)}
+.btn.t-orange{background:var(--orange-t);color:var(--orange)}.btn.t-red{background:var(--red-t);color:var(--red)}
+.btn.t-gray{background:var(--fill);color:var(--label)}.btn.t-indigo{background:var(--indigo-t);color:var(--indigo)}
+.btn.sm{padding:10px 12px;font-size:15px;border-radius:10px}
+.btns{display:flex;gap:10px}
+.pill{flex:none;font-size:15px;font-weight:600;padding:6px 14px;border-radius:99px;background:var(--fill);color:var(--blue)}
 
-.week{display:flex;gap:6px;margin-top:12px}
-.week div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
-.week i{display:block;height:6px;border-radius:4px;background:var(--surface2);margin-top:5px}
-.week .f i{background:var(--mint)}
-.week .h i{background:linear-gradient(90deg,var(--mint) 50%,var(--surface2) 50%)}
-.week .td{color:var(--text);font-weight:700}
+/* home */
+.next .k{font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.next .t{font-size:22px;line-height:28px;font-weight:700;margin-top:3px}
+.next .s{font-size:15px;color:var(--label2);margin-top:2px}
+.next .l{font-size:13px;color:var(--label2);margin-top:10px;line-height:1.5}
+.next .btns{margin-top:14px}
+.tm{width:46px;flex:none;font-size:15px;font-weight:600;color:var(--label2);font-variant-numeric:tabular-nums}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--label3);display:grid;place-items:center;color:#fff}
+.ck .ic{width:15px;height:15px;stroke-width:3;opacity:0}
+.ck.on{border-color:transparent}
+.ck.on .ic{opacity:1}
+.row.done .tx b{color:var(--label2)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.wk span{font-size:13px;color:var(--label2);font-weight:500}
+.wk span.today{color:var(--blue);font-weight:700}
+.wk i{display:block;margin:7px auto 0;width:28px;height:28px;border-radius:50%;background:var(--fill)}
+.wk i.part{background:none;border:2.5px solid var(--teal)}
+.wk i.full{background:var(--teal)}
 
-/* pacer */
-.pacer{display:flex;flex-direction:column;align-items:center;text-align:center}
-.close{align-self:flex-start;width:38px;height:38px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:18px;color:var(--muted)}
-.ring{position:relative;width:290px;height:290px;margin:26px 0 22px;display:grid;place-items:center}
-.ring .halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.22),rgba(94,234,212,0) 68%)}
-.ring .ball{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a7f3e8,#2dd4bf 55%,#0e7f77);box-shadow:0 0 60px rgba(45,212,191,.45);animation:breath 10s ease-in-out infinite}
-@keyframes breath{0%{transform:scale(.72)}40%{transform:scale(1.55)}100%{transform:scale(.72)}}
-.ring .track{position:absolute;inset:6px;border-radius:50%;border:2px dashed rgba(94,234,212,.18)}
-.ring .cnt{position:absolute;font-size:44px;font-weight:300;color:#04201c;font-variant-numeric:tabular-nums}
-.phase{font-size:30px;font-weight:750;letter-spacing:-.01em}
-.phase-sub{color:var(--muted);margin-top:4px}
-.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin:24px 0 14px;width:100%}
-.seg div{flex:1;text-align:center;padding:9px 0;border-radius:10px;font-weight:700;color:var(--muted);font-size:15px}
-.seg .on{background:var(--surface2);color:var(--mint)}
-.stats{display:flex;width:100%;gap:10px}
-.stats .card{flex:1;padding:12px;text-align:center}
-.stats b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
-.stats small{color:var(--muted);font-size:12px}
-.toggles{display:flex;gap:10px;width:100%;margin-top:12px}
-.tg{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600}
-.tg.on{border-color:rgba(94,234,212,.5);color:var(--mint)}
-.prog{width:100%;height:6px;background:var(--surface2);border-radius:4px;margin-top:16px;overflow:hidden}
-.prog i{display:block;height:100%;width:36%;background:var(--mint);border-radius:4px}
+/* modal nav */
+.mnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 16px;min-height:52px}
+.tb{justify-self:start;color:var(--blue);font-size:17px;padding:4px 0}
+.tb.r{justify-self:end}
+.tb.strong{font-weight:600}
+.tb.mono{color:var(--label2);font-variant-numeric:tabular-nums}
+.mt{text-align:center}
+.mt b{display:block;font-size:17px;font-weight:600}
+.mt small{display:block;font-size:13px;color:var(--label2)}
 
-/* sheet / check */
-.dim{min-height:100%}
-.sheet{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px 18px}
-.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:-8px auto 14px}
-.opt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1.5px solid var(--line);margin-bottom:8px;font-weight:600}
-.opt .e{font-size:22px}
-.opt small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
-.opt.sel{border-color:var(--mint);background:var(--mint-soft)}
-.hr{display:flex;align-items:center;gap:10px;margin-top:6px}
-.hr .box{flex:1;background:var(--surface2);border-radius:14px;padding:10px 12px}
-.hr .box small{color:var(--muted);font-size:12px}
-.hr .box b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
-.hr .arr{color:var(--muted);font-size:20px}
-.delta{margin-top:10px;font-size:13.5px;color:var(--mint);background:var(--mint-soft);padding:9px 12px;border-radius:12px}
-.crit{margin-top:6px}
-.crit li{list-style:none;display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.crit li:last-child{border:0}
-.crit .ic{flex:none;width:22px;height:22px;border-radius:6px;background:var(--mint-soft);color:var(--mint);display:grid;place-items:center;font-size:13px;font-weight:900}
-.crit .ic.off{background:var(--surface2);color:var(--faint)}
+/* breathing */
+.orb{position:relative;width:min(70vw,280px);aspect-ratio:1;margin:16px auto 20px}
+.orb .trk{position:absolute;inset:0;border-radius:50%;border:1px solid var(--sep)}
+.orb .disc{position:absolute;inset:0;border-radius:50%;background:var(--teal-t);border:2px solid var(--teal);transform:scale(.42)}
+.orb .num{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;font-weight:200;color:var(--teal);font-variant-numeric:tabular-nums}
+.orb.red .disc{background:var(--red-t);border-color:var(--red)}
+.orb.red .num{color:var(--red)}
+.phase{text-align:center;font-size:30px;line-height:36px;font-weight:700}
+.hint{text-align:center;font-size:15px;color:var(--label2);margin-top:4px;min-height:20px;padding:0 24px}
+.pbar{height:4px;border-radius:2px;background:var(--fill);margin:22px 20px 0;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--teal);border-radius:2px;transition:width 1s linear}
+.ptm{display:flex;justify-content:space-between;margin:6px 20px 0;font-size:13px;color:var(--label2);font-variant-numeric:tabular-nums}
+.seglbl{font-size:13px;color:var(--label2);margin:16px 24px 6px}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin:0 20px}
+.seg.m0{margin:0}
+.seg.sm{width:150px;flex:none}
+.seg button{flex:1;padding:6px 0;border-radius:7px;font-size:14px;font-weight:500;text-align:center}
+.seg button.on{background:var(--knob);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600}
+.rbs{display:flex;justify-content:space-between;padding:22px 28px 0}
+.rb{width:82px;height:82px;border-radius:50%;font-size:16px;font-weight:500;position:relative;text-align:center}
+.rb:after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px solid var(--bg)}
+.rb.gray{background:var(--fill);color:var(--label)}
+.rb.green{background:var(--green-t);color:var(--green)}
+.rb.orange{background:var(--orange-t);color:var(--orange)}
+.steps .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--label2)}
+.steps .row.cur .n{background:var(--red);color:#fff}
+.steps .row.cur{background:none}
+.steps .row.cur b{font-weight:600}
+.steps .row.ok .n{background:var(--red-t);color:var(--red)}
+.cyc{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.cyc i{width:8px;height:8px;border-radius:50%;background:var(--fill)}
+.cyc i.on{background:var(--red)}
 
-/* library */
-.ex{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
-.ex .ico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px}
-.ex h3{font-size:16px;margin-bottom:2px}
-.ex p{color:var(--muted);font-size:13.5px}
-.ex .tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.tag{font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:99px;background:var(--surface2);color:var(--muted)}
-.steps{margin-top:10px;padding:12px;background:var(--surface2);border-radius:14px;font-size:13.5px}
-.steps div{display:flex;gap:8px;padding:3px 0}
-.steps b{color:var(--mint);font-variant-numeric:tabular-nums;width:34px;flex:none}
+/* check sheet */
+.hero{text-align:center;padding:6px 20px 0}
+.hero .big{width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto 10px}
+.hero .big .ic{width:30px;height:30px;stroke-width:2.6}
+.hero h2{font-size:22px;font-weight:700}
+.hero p{font-size:15px;color:var(--label2);margin-top:2px}
+.tick{width:20px;height:20px;color:var(--blue);opacity:0;stroke-width:2.6}
+.opt.on .tick{opacity:1}
+.nin{width:72px;text-align:right;font-size:17px;border:0;background:none;outline:none;font-variant-numeric:tabular-nums}
+.nin::placeholder{color:var(--label3)}
+.unit{color:var(--label2)}
+.sw{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:99px;background:var(--swoff);position:relative;transition:background .2s;cursor:pointer}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06);transition:transform .2s}
+.sw:checked{background:var(--green)}
+.sw:checked:after{transform:translateX(20px)}
+.sw:disabled{opacity:.5}
 
 /* gym */
-.gymbig{text-align:center;padding:22px 16px}
-.gymbig .clock{font-size:64px;font-weight:250;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:4px 0}
-.mini{display:flex;justify-content:center;gap:8px;margin-top:6px}
-.mini i{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted);font-weight:700}
-.mini i.f{background:var(--mint);border-color:var(--mint);color:#04201c}
-.mini i.c{border-color:var(--mint);color:var(--mint)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.two .card b{display:block;font-size:15px;margin:6px 0 2px}
-.two .card small{color:var(--muted);font-size:12.5px}
-.warn{margin-top:10px;display:flex;gap:10px;font-size:13.5px;background:var(--sos-soft);color:#fecdd3;padding:12px;border-radius:14px}
-.set{display:flex;align-items:center;gap:10px;margin-top:10px}
-.set .btn{flex:1;padding:13px;font-size:15px}
+.dc{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600}
+.dc.today{background:var(--orange);color:#fff}
+.dc.rest{color:var(--label3)}
+.wkn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--label2)}
+.wkn.cur{background:var(--orange);color:#fff}
+.wkn.cur.tl{background:var(--teal)}
+.tag{flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--orange-t);color:var(--orange)}
+.si{flex:none;width:24px;height:24px;stroke-width:1.8}
+.exn{flex:none;margin-top:1px;width:24px;height:24px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--label2)}
+.exm{display:block;font-size:13px;color:var(--label2);margin-top:5px}
+.exm em{font-style:normal;font-weight:600;color:var(--label)}
+.exw{display:block;font-size:13px;color:var(--orange);margin-top:3px}
+
+/* player */
+.segs{display:flex;gap:4px;margin:2px 20px 0}
+.segs i{flex:1;height:4px;border-radius:2px;background:var(--fill)}
+.segs i.d{background:var(--orange)}
+.segs i.c{background:var(--orange);opacity:.4}
+.ph{padding:18px 20px 0}
+.t1{font-size:28px;line-height:34px;font-weight:700}
+.st2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stp{background:var(--cell);border-radius:12px;padding:12px 14px}
+.stp small{font-size:13px;color:var(--label2)}
+.stp .v{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15;margin:2px 0 10px}
+.stp .v span{font-size:17px;font-weight:500;color:var(--label2);margin-left:4px}
+.ist{display:flex;background:var(--fill);border-radius:8px;height:32px;align-items:center}
+.ist button{flex:1;height:100%;font-size:22px;font-weight:300;line-height:1;text-align:center}
+.ist i{width:1px;height:18px;background:var(--label3)}
+.row.cur{background:var(--orange-t)}
+.row.cur .tx b{font-weight:600}
+
+/* rest */
+.tring{position:relative;width:min(72vw,280px);aspect-ratio:1;margin:14px auto 0}
+.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tring circle{fill:none;stroke-width:8}
+.tring .trk{stroke:var(--fill)}
+.tring .arc{stroke:var(--orange);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.tin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tclock{font-size:64px;font-weight:200;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.tbr{font-size:17px;font-weight:600;color:var(--teal);margin-top:4px}
+.bd{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.bd i{width:10px;height:10px;border-radius:50%;background:var(--fill)}
+.bd i.on{background:var(--teal)}
+.rh{text-align:center;font-size:15px;color:var(--label2);margin-top:8px}
+.lnk{display:block;width:100%;text-align:center;font-size:17px;padding:12px;color:var(--red)}
 
 /* progress */
-.bars{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:10px}
-.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.bars i{width:100%;border-radius:8px 8px 4px 4px;background:var(--mint);opacity:.85}
-.bars .t i{background:repeating-linear-gradient(45deg,var(--mint),var(--mint) 4px,var(--mint-d) 4px,var(--mint-d) 8px);opacity:1}
-.bars small{font-size:11px;color:var(--muted)}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kpi .card{padding:12px}
-.kpi b{font-size:22px;display:block;font-variant-numeric:tabular-nums}
-.kpi small{color:var(--muted);font-size:12px}
-.sleep{display:flex;gap:6px;margin-top:12px}
-.sleep div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
-.sleep i{display:block;height:28px;border-radius:8px;margin-top:5px;font-style:normal;font-size:14px;line-height:28px}
-.sleep .y i{background:var(--sos-soft);color:var(--sos)}
-.sleep .n i{background:var(--mint-soft);color:var(--mint)}
-.sleep .q i{border:1.5px dashed var(--line);color:var(--faint)}
-.road{position:relative;margin-top:8px}
-.road .st{display:flex;gap:12px;padding-bottom:14px;position:relative}
-.road .st:before{content:"";position:absolute;left:11px;top:26px;bottom:0;width:2px;background:var(--line)}
-.road .st:last-child:before{display:none}
-.road .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface2);border:2px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted)}
-.road .cur .n{background:var(--mint);border-color:var(--mint);color:#04201c}
-.road b{font-size:14.5px}
-.road p{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stats>div{padding:12px 14px;position:relative}
+.stats>div+div:before{content:"";position:absolute;left:0;top:12px;bottom:12px;border-left:.5px solid var(--sep)}
+.stats b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.stats b em{font-style:normal;font-size:15px;font-weight:500;color:var(--label2);margin-left:3px}
+.stats small{font-size:13px;color:var(--label2)}
+.chart{position:relative;height:150px;margin-top:6px;display:flex;align-items:flex-end;gap:12px;padding:0 2px 22px}
+.chart .goal{position:absolute;left:0;right:0;border-top:1px dashed var(--label3)}
+.chart .goal span{position:absolute;right:0;top:-17px;font-size:11px;color:var(--label2)}
+.chart .b{flex:1;height:100%;display:flex;align-items:flex-end;position:relative}
+.chart .b i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:var(--teal)}
+.chart .b span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--label2)}
+.sl7{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-top:12px}
+.sl7 span{font-size:12px;color:var(--label2)}
+.sl7 i{display:block;width:26px;height:26px;border-radius:50%;margin:6px auto 0;border:1.5px dashed var(--label3)}
+.sl7 i.y{border:0;background:var(--red)}
+.sl7 i.n{border:0;background:var(--indigo)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--label2);margin-top:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 
 /* tab bar */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;background:rgba(11,16,32,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.tabs a{flex:1;text-decoration:none;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:650}
-.tabs a svg{width:24px;height:24px}
-.tabs a.on{color:var(--mint)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:7px 0 calc(5px + env(safe-area-inset-bottom))}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:500;color:#999}
+.tabs a .ic{width:25px;height:25px;stroke-width:1.9}
+.tabs a.on{color:var(--blue)}
 body.full .tabs{display:none}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(30,30,32,.92);color:#fff;font-size:15px;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60;width:max-content;max-width:86vw;text-align:center}
+.toast.on{opacity:1}
 </style>
 </head>
 <body>
-<div class="mock">MOCKUP</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.5 9v11h4.5v-5.5h4V20h4.5V9"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h10.5a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17h6"/></symbol>
+  <symbol id="i-dumb" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 10v4M20.5 10v4M6.5 12h11"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8"/></symbol>
+  <symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-okc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2.5A3.5 3.5 0 0 0 17.5 8H11v6"/><circle cx="7" cy="11" r="1.8"/></symbol>
+</svg>
 
-<!-- ============ 1. HÔM NAY ============ -->
+<!-- ============ HÔM NAY ============ -->
 <section class="screen" id="home">
-  <div class="top">
-    <div>
-      <div class="sub">Thứ Tư, 23/12 · 12:24</div>
-      <h1>Chào buổi trưa</h1>
+  <header class="lthead">
+    <div><div class="kick" id="hDate"></div><h1 class="lt">Hôm nay</h1></div>
+    <div class="hbtns">
+      <button class="cbtn" onclick="toggleTheme()" aria-label="Đổi Sáng/Tối"><svg class="ic"><use class="thico" href="#i-moon"/></svg></button>
+      <button class="cbtn" onclick="go('settings')" aria-label="Cài đặt"><svg class="ic"><use href="#i-more"/></svg></button>
     </div>
-    <div class="avatar">🌙</div>
-  </div>
+  </header>
 
-  <div class="sos" onclick="go('sos')">
-    <div class="dot">SOS</div>
-    <div><b>Đang căng thẳng / bụng quặn?</b><span>Chạm để thở dài sinh lý · 3 nhịp · 30 giây</span></div>
-  </div>
-
-  <div class="card next" style="margin-top:14px">
-    <div class="t">Tiếp theo · 12:30</div>
-    <div class="n">Sau bữa trưa — Thở 4–6</div>
-    <div class="sub">5 phút · ngồi tựa lưng nhẹ, giúp dạ dày giãn tốt</div>
-    <button class="btn primary" style="margin-top:14px" onclick="go('pacer')">▶ Bắt đầu</button>
-  </div>
-
-  <h2>Lịch hôm nay <span class="pill" style="margin-left:6px">2/5</span></h2>
-  <div class="tl">
-    <div class="it done"><div class="time">06:30</div><div class="main"><b>Gym — thở 2 thì</b><small>Thở ra khi đẩy · nghỉ hiệp 3–4 nhịp 4–6</small></div><div class="chk">✓</div></div>
-    <div class="it done"><div class="time">07:15</div><div class="main"><b>Sau tập — Thở 4–6</b><small>5 phút · nhịp tim 112 → 104 bpm</small></div><div class="chk">✓</div></div>
-    <div class="it now"><div class="time">12:30</div><div class="main"><b>Sau trưa — Thở 4–6</b><small>5 phút · ngồi tựa lưng</small></div><div class="chk"></div></div>
-    <div class="it"><div class="time">21:30</div><div class="main"><b>Tối — Khung sườn 360°</b><small>3 phút · cách bữa tối 2 tiếng</small></div><div class="chk"></div></div>
-    <div class="it"><div class="time">22:45</div><div class="main"><b>Trước ngủ — Thở 4–6</b><small>5–10 phút · nằm ngửa / nghiêng trái</small></div><div class="chk"></div></div>
-  </div>
-
-  <div class="card" style="margin-top:14px">
-    <div class="row" style="justify-content:space-between"><b>Tuần 1 · Ngày 3</b><span class="sub">Tạo thói quen</span></div>
-    <div class="week">
-      <div class="f">T2<i></i></div><div class="f">T3<i></i></div><div class="h td">T4<i></i></div><div>T5<i></i></div><div>T6<i></i></div><div>T7<i></i></div><div>CN<i></i></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 2. MÀN TẬP (PACER) ============ -->
-<section class="screen" id="pacer">
-  <div class="pacer">
-    <div class="row" style="width:100%;justify-content:space-between">
-      <div class="close" onclick="go('home')">✕</div>
-      <div style="text-align:center"><b>Thở 4–6</b><div class="sub" style="font-size:12.5px">Sau bữa trưa</div></div>
-      <div style="width:38px"></div>
-    </div>
-    <div class="ring"><div class="halo"></div><div class="track"></div><div class="ball"></div><div class="cnt">3</div></div>
-    <div class="phase">Hít vào êm</div>
-    <div class="phase-sub">qua mũi · bụng phình tự nhiên</div>
-    <div class="prog"><i></i></div>
-    <div class="row" style="width:100%;justify-content:space-between;margin-top:6px"><span class="sub">1:48</span><span class="sub">còn 3:12</span></div>
-    <div class="seg"><div class="on">4 – 6</div><div>4 – 7</div><div>4 – 8</div></div>
-    <div class="stats">
-      <div class="card"><b>11</b><small>nhịp</small></div>
-      <div class="card"><b>6,0</b><small>nhịp/phút</small></div>
-      <div class="card"><b>5′</b><small>mục tiêu</small></div>
-    </div>
-    <div class="toggles"><div class="tg on">🔔 Chuông</div><div class="tg on">📳 Rung</div><div class="tg">🌑 Tối màn</div></div>
-    <button class="btn ghost" style="margin-top:14px" onclick="go('check')">Kết thúc sớm</button>
-  </div>
-</section>
-
-<!-- ============ 3. SOS ============ -->
-<section class="screen" id="sos">
-  <div class="pacer">
-    <div class="row" style="width:100%;justify-content:space-between">
-      <div class="close" onclick="go('home')">✕</div>
-      <div style="text-align:center"><b style="color:var(--sos)">SOS · Thở dài sinh lý</b><div class="sub" style="font-size:12.5px">Nhịp 1 / 3</div></div>
-      <div style="width:38px"></div>
-    </div>
-    <div class="ring"><div class="halo" style="background:radial-gradient(circle,rgba(251,113,133,.22),rgba(251,113,133,0) 68%)"></div><div class="track" style="border-color:rgba(251,113,133,.2)"></div><div class="ball" style="background:radial-gradient(circle at 35% 30%,#fecdd3,#fb7185 55%,#9f1239);box-shadow:0 0 60px rgba(251,113,133,.45);transform:scale(1.4);animation:none"></div><div class="cnt" style="color:#3b0412;font-size:26px;font-weight:700">+1</div></div>
-    <div class="phase">Hít bồi thêm 1 hơi</div>
-    <div class="phase-sub">ngắn, qua mũi — mở căng phổi</div>
-    <div class="card" style="width:100%;margin-top:22px;text-align:left">
-      <div class="steps" style="margin:0;background:none;padding:0">
-        <div><b>✓</b>Hít sâu 1 hơi qua mũi</div>
-        <div style="color:var(--text);font-weight:650"><b style="color:var(--sos)">▶</b>Hít bồi thêm 1 hơi ngắn</div>
-        <div style="color:var(--muted)"><b style="color:var(--faint)">3</b>Thở ra thật chậm, dài qua miệng</div>
+  <div class="sec s" id="hSleep">
+    <div class="grp pad">
+      <div class="tx"><b class="b6">Đêm qua có tỉnh lúc 4h–5h30 không?</b><small>Ghi lại để so sánh sau 2–4 tuần tập thở</small></div>
+      <div class="btns" style="margin-top:12px">
+        <button class="btn sm t-indigo" onclick="sleepAns(0)">Ngủ xuyên đêm</button>
+        <button class="btn sm t-gray" onclick="sleepAns(1)">Có tỉnh sớm</button>
       </div>
     </div>
-    <div class="mini" style="margin-top:16px"><i class="c">1</i><i>2</i><i>3</i></div>
+  </div>
+
+  <div class="sec s">
+    <div class="grp">
+      <a class="row" onclick="ua();go('sos')">
+        <span class="sq bg-red"><svg class="ic"><use href="#i-wind"/></svg></span>
+        <span class="tx"><b class="b6">Thở SOS</b><small>Căng thẳng hoặc bụng quặn · 3 nhịp, 30 giây</small></span>
+        <svg class="chev"><use href="#i-chev"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Tiếp theo</h2></div>
+    <div class="grp pad next" id="hNext"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Lịch hôm nay</h2><span id="hCount"></span></div>
+    <div class="grp" id="hList" style="--in:74px"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Tuần này</h2><span id="hWeekLbl"></span></div>
+    <div class="grp pad"><div class="wk" id="hWeek"></div></div>
   </div>
 </section>
 
-<!-- ============ 4. TỰ KIỂM TRA ============ -->
-<section class="screen dim" id="check">
-  <div class="sheet">
-    <div class="grab"></div>
-    <div style="text-align:center;margin-bottom:16px">
-      <div style="font-size:34px">🌿</div>
-      <h1 style="font-size:22px">Xong 5 phút!</h1>
-      <div class="sub">Thở 4–6 · 30 nhịp · Sau bữa trưa</div>
-    </div>
-    <b>Cảm giác sau tập?</b>
-    <div style="margin-top:8px">
-      <div class="opt sel"><span class="e">😌</span><div>Nhẹ bụng / ọc nhẹ<small>Phế vị đã kích hoạt — tập đúng</small></div></div>
-      <div class="opt"><span class="e">🙂</span><div>Bình thường</div></div>
-      <div class="opt"><span class="e">😵‍💫</span><div>Hơi choáng<small>Lần sau chỉ hít ~70% phổi</small></div></div>
-    </div>
-    <b style="display:block;margin-top:14px">Nhịp tim <span class="sub" style="font-weight:400">(tuỳ chọn)</span></b>
-    <div class="hr">
-      <div class="box"><small>Trước</small><b>82</b></div>
-      <div class="arr">→</div>
-      <div class="box"><small>Sau</small><b>76</b></div>
-    </div>
-    <div class="delta">↓ 6 bpm — nằm trong mức chuẩn 3–7 bpm ✓</div>
-    <b style="display:block;margin-top:14px">Dấu hiệu thư giãn</b>
-    <ul class="crit">
-      <li><span class="ic">✓</span>Hơi thở êm, không rít, không phải hớp hơi</li>
-      <li><span class="ic">✓</span>Vai cổ thả lỏng, vùng trên rốn mềm</li>
-      <li><span class="ic off"></span>Nước bọt nhiều hơn / hàm nới lỏng / tay ấm</li>
-    </ul>
-    <button class="btn primary" style="margin-top:14px" onclick="go('home')">Lưu</button>
-  </div>
-</section>
-
-<!-- ============ 5. BÀI TẬP ============ -->
+<!-- ============ BÀI THỞ ============ -->
 <section class="screen" id="lib">
-  <h1>Bài tập</h1>
-  <div class="sub" style="margin-bottom:16px">3 bài cốt lõi + nhịp thở khi tập gym</div>
+  <header class="lthead"><div><h1 class="lt">Bài thở</h1></div></header>
 
-  <div class="card ex">
-    <div class="ico" style="background:var(--mint-soft)">🫁</div>
-    <div style="flex:1">
-      <h3>Bài 1 · Thở nhịp 4–6</h3>
-      <p>Bài nền tảng — kích hoạt thần kinh phế vị</p>
-      <div class="steps">
-        <div><b>4s</b>Hít vào êm qua mũi, bụng phình tự nhiên</div>
-        <div><b>6s</b>Thở ra chậm, bụng xẹp từ từ</div>
-        <div><b>!</b>Không nín thở giữa 2 pha</div>
-      </div>
-      <div class="tags"><span class="tag">Sau gym 5′</span><span class="tag">Sau trưa 5′</span><span class="tag">Trước ngủ 5–10′</span></div>
+  <div class="sec s">
+    <div class="grp">
+      <div class="row"><span class="sq bg-teal"><svg class="ic"><use href="#i-wind"/></svg></span><span class="tx"><b class="b6">Bài 1 · Thở 4–6</b><small>Bài nền tảng, kích hoạt thần kinh phế vị</small></span><button class="pill" onclick="ua();go('pacer/r46/5')">Bắt đầu</button></div>
+      <div class="row kv"><span class="k">Hít vào</span><span class="v">4 giây, êm qua mũi, bụng phình tự nhiên</span></div>
+      <div class="row kv"><span class="k">Thở ra</span><span class="v">6 giây, chậm qua miệng hoặc mũi, bụng xẹp từ từ</span></div>
+      <div class="row kv"><span class="k">Lưu ý</span><span class="v">Không nín thở giữa hai pha</span></div>
     </div>
+    <div class="foot">Sau gym 3–5 phút · sau bữa trưa 5 phút · trước khi ngủ 5–10 phút.</div>
   </div>
 
-  <div class="card ex">
-    <div class="ico" style="background:var(--sky-soft)">⭕</div>
-    <div style="flex:1">
-      <h3>Bài 2 · Khung sườn 360°</h3>
-      <p>Giảm áp lực vùng thượng vị — 2 tay ôm sườn dưới</p>
-      <div class="tags"><span class="tag">Tối 21:30 · 3–5′</span><span class="tag">Cách bữa tối 2h</span></div>
+  <div class="sec">
+    <div class="grp">
+      <div class="row"><span class="sq bg-blue"><svg class="ic"><use href="#i-wind"/></svg></span><span class="tx"><b class="b6">Bài 2 · Khung sườn 360°</b><small>Giảm áp lực vùng thượng vị</small></span><button class="pill" onclick="ua();go('pacer/rib/3')">Bắt đầu</button></div>
+      <div class="row kv"><span class="k">Tư thế</span><span class="v">Ngồi thẳng, hai tay ôm hai bên sườn dưới</span></div>
+      <div class="row kv"><span class="k">Hít vào</span><span class="v">4 giây, bụng trước và hai bên sườn cùng nở đẩy tay ra</span></div>
+      <div class="row kv"><span class="k">Thở ra</span><span class="v">6 giây, khung sườn thu êm lại</span></div>
     </div>
+    <div class="foot">Buổi tối 3–5 phút, cách bữa tối ít nhất 2 tiếng.</div>
   </div>
 
-  <div class="card ex" style="border-color:rgba(251,113,133,.3)">
-    <div class="ico" style="background:var(--sos-soft)">🆘</div>
-    <div style="flex:1">
-      <h3>Bài 3 · Thở dài sinh lý</h3>
-      <p>Nút SOS — cắt cơn căng thẳng / co thắt tức thì</p>
-      <div class="tags"><span class="tag">2–3 nhịp</span><span class="tag">Bất cứ lúc nào</span></div>
+  <div class="sec">
+    <div class="grp">
+      <div class="row"><span class="sq bg-red"><svg class="ic"><use href="#i-wind"/></svg></span><span class="tx"><b class="b6">Bài 3 · Thở SOS</b><small>Thở dài sinh lý, cắt cơn tức thì</small></span><button class="pill" onclick="ua();go('sos')">Bắt đầu</button></div>
+      <div class="row kv"><span class="k">1</span><span class="v">Hít sâu một hơi qua mũi</span></div>
+      <div class="row kv"><span class="k">2</span><span class="v">Gần đầy phổi thì hít bồi thêm một hơi ngắn</span></div>
+      <div class="row kv"><span class="k">3</span><span class="v">Thở ra thật chậm, dài qua miệng đến khi xẹp bụng</span></div>
     </div>
+    <div class="foot">2–3 nhịp bất cứ khi nào bực bội, căng thẳng hoặc vùng thượng vị bắt đầu co thắt.</div>
   </div>
 
-  <div class="card ex">
-    <div class="ico" style="background:var(--violet-soft)">🏋️</div>
-    <div style="flex:1">
-      <h3>Gym · Nhịp thở 2 thì</h3>
-      <p>Thở ra khi dùng lực, hít vào khi thả tạ — không Valsalva</p>
-      <div class="tags"><span class="tag">Nghỉ hiệp 90s</span></div>
+  <div class="sec">
+    <div class="grp">
+      <div class="row"><span class="sq bg-orange"><svg class="ic"><use href="#i-dumb"/></svg></span><span class="tx"><b class="b6">Khi tập gym · thở 2 thì</b><small>Tránh nén bụng</small></span></div>
+      <div class="row kv"><span class="k">Dùng lực</span><span class="v">Thở ra bằng miệng, gồng bụng nhẹ 20–30%</span></div>
+      <div class="row kv"><span class="k">Thả về</span><span class="v">Hít vào êm bằng mũi</span></div>
+      <div class="row kv"><span class="k">Nghỉ hiệp</span><span class="v">Ngồi thẳng, 3–4 nhịp thở 4–6</span></div>
+    </div>
+    <div class="foot">Tuyệt đối không nín thở khi đẩy tạ (Valsalva).</div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Tự kiểm tra</h2></div>
+    <div class="grp" style="--in:54px">
+      <div class="row top"><span class="exn">1</span><span class="tx"><b>Hơi thở êm</b><small>Không rít, hết pha thở ra vẫn thoải mái. Choáng hoặc lâng lâng: chỉ hít khoảng 70% phổi.</small></span></div>
+      <div class="row top"><span class="exn">2</span><span class="tx"><b>Vai, cổ, vùng trên rốn</b><small>Thả lỏng, bụng trên mềm. Mỏi vai hoặc tức thượng vị: chuyển sang Bài 2.</small></span></div>
+      <div class="row top"><span class="exn">3</span><span class="tx"><b>Dấu hiệu thư giãn</b><small>Sau 3–5 phút: nước bọt nhiều hơn, hàm lỏng ra, tay chân ấm, bụng kêu ọc nhẹ.</small></span></div>
+      <div class="row top"><span class="exn">4</span><span class="tx"><b>Nhịp tim</b><small>Sau 5 phút thở 4–6, nhịp tim giảm 3–7 bpm hoặc đều hơn.</small></span></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 6. GYM ============ -->
+<!-- ============ GYM ============ -->
 <section class="screen" id="gym">
-  <h1>Gym</h1>
-  <div class="sub" style="margin-bottom:16px">Hiệp 3 · nghỉ giữa hiệp</div>
-  <div class="card gymbig">
-    <div class="sub">Nghỉ còn</div>
-    <div class="clock">0:52</div>
-    <div class="phase" style="font-size:20px;color:var(--mint)">Thở ra chậm · 6</div>
-    <div class="sub" style="margin-top:4px">Thở 4–6 cho tim hạ nhanh</div>
-    <div class="mini" style="margin-top:14px"><i class="f">1</i><i class="f">2</i><i class="c">3</i><i>4</i></div>
-    <div class="set"><button class="btn ghost">+15s</button><button class="btn primary">Vào hiệp 4</button></div>
+  <header class="lthead"><div><div class="kick" id="gKick"></div><h1 class="lt">Gym</h1></div></header>
+  <div class="sec s"><div class="grp pad next" id="gToday"></div></div>
+  <div class="sec">
+    <div class="sh"><h2>Lịch tuần</h2></div>
+    <div class="grp" id="gDays" style="--in:60px"></div>
+    <div class="foot">Buổi tạ khoảng 42 phút: khởi động 5 phút, 5 bài chính và 1 bài core, rồi 07:15 thở 4–6.</div>
   </div>
-  <h2>Khi nâng tạ</h2>
-  <div class="two">
-    <div class="card"><span class="pill">↑ Dùng lực</span><b>Thở ra bằng miệng</b><small>Gồng bụng nhẹ 20–30%</small></div>
-    <div class="card"><span class="pill" style="background:var(--sky-soft);color:var(--sky)">↓ Thả về</span><b>Hít vào bằng mũi</b><small>Êm, không vội</small></div>
+  <div class="sec">
+    <div class="sh"><h2>Tăng tiến 4 tuần</h2></div>
+    <div class="grp" id="gProg" style="--in:54px"></div>
+    <div class="foot">Làm đủ số rep tối đa ở tất cả các hiệp mà vẫn thở êm thì buổi sau tăng mức tạ nhỏ nhất.</div>
   </div>
-  <div class="warn">⚠️ <span>Tuyệt đối không nín thở khi đẩy tạ (Valsalva) — dễ nén bụng, tức thượng vị.</span></div>
+  <div class="sec">
+    <div class="sh"><h2>An toàn cho bụng</h2></div>
+    <div class="grp" id="gSafe" style="--in:52px"></div>
+    <div class="foot">Nếu đã được chẩn đoán bệnh dạ dày (trào ngược, loét…), hỏi bác sĩ trước khi tăng tạ nặng.</div>
+  </div>
 </section>
 
-<!-- ============ 7. TIẾN ĐỘ ============ -->
+<!-- ============ CHI TIẾT BUỔI ============ -->
+<section class="screen" id="ses">
+  <div class="backbar"><button class="back" onclick="go('gym')"><svg class="bk"><use href="#i-back"/></svg>Gym</button></div>
+  <header class="lthead tight"><div><div class="kick" id="sKick"></div><h1 class="lt" id="sName"></h1><p class="lsub" id="sFocus"></p></div></header>
+  <div class="sec s" id="sStartWrap"><button class="btn orange" id="sStart">Bắt đầu buổi tập</button></div>
+  <div class="sec" id="sWarm"><div class="cap">Khởi động · 5 phút</div><div class="grp pad" style="font-size:15px">3 phút đạp xe nhẹ · xoay vai · mèo–bò 5 lần · 10 squat không tạ · 1 hiệp nhẹ (50% tạ) cho bài đầu tiên</div></div>
+  <div class="sec"><div class="cap" id="sListCap">Bài chính</div><div class="grp" id="sList" style="--in:52px"></div></div>
+  <div class="sec" id="sEnd"><div class="cap">Kết thúc · 07:15</div><div class="grp"><a class="row" onclick="ua();go('pacer/r46/5')"><span class="tx"><b>Thở 4–6</b><small>3–5 phút · hạ nhịp tim trước khi ăn sáng</small></span><svg class="chev"><use href="#i-chev"/></svg></a></div></div>
+</section>
+
+<!-- ============ TẬP GYM ============ -->
+<section class="screen" id="play">
+  <div class="mnav"><button class="tb" onclick="endWorkout()">Đóng</button><div class="mt"><b id="wName"></b><small id="wPos"></small></div><span class="tb r mono" id="wClock">0:00</span></div>
+  <div class="segs" id="wSegs"></div>
+  <div class="ph"><h1 class="t1" id="wEx"></h1><p class="lsub" id="wEn"></p></div>
+  <div class="sec s st2">
+    <div class="stp"><small>Mức tạ</small><div class="v"><b id="wKg">—</b><span>kg</span></div><div class="ist"><button onclick="kgAdj(-1)" aria-label="Giảm tạ">−</button><i></i><button onclick="kgAdj(1)" aria-label="Tăng tạ">+</button></div></div>
+    <div class="stp"><small id="wRepL">Số rep</small><div class="v"><b id="wRep">10</b><span id="wRepU"></span></div><div class="ist"><button onclick="repAdj(-1)" aria-label="Giảm">−</button><i></i><button onclick="repAdj(1)" aria-label="Tăng">+</button></div></div>
+  </div>
+  <div class="sec"><div class="cap">Nhịp thở</div><div class="grp" id="wBreath"></div></div>
+  <div class="sec"><div class="cap">Các hiệp</div><div class="grp" id="wSets"></div></div>
+  <div class="sec" id="wHowWrap"><div class="cap">Cách làm</div><div class="grp pad" style="font-size:15px" id="wHow"></div></div>
+  <div class="sec btns"><button class="btn t-red" id="wHeavy" onclick="heavy()">Phải nín thở</button><button class="btn orange" id="wDone" onclick="setDone()">Xong hiệp</button></div>
+</section>
+
+<!-- ============ NGHỈ GIỮA HIỆP ============ -->
+<section class="screen" id="rest">
+  <div class="mnav"><span></span><div class="mt"><b>Nghỉ giữa hiệp</b><small id="rSub"></small></div><span></span></div>
+  <div class="tring">
+    <svg viewBox="0 0 280 280"><circle class="trk" cx="140" cy="140" r="132"/><circle class="arc" id="rArc" cx="140" cy="140" r="132"/></svg>
+    <div class="tin"><div class="tclock" id="rClock">0:00</div><div class="tbr" id="rBreath">Hít vào</div></div>
+  </div>
+  <div class="bd" id="rDots"><i></i><i></i><i></i><i></i></div>
+  <p class="rh">Thở 3–4 nhịp 4–6 để tim hạ nhanh</p>
+  <div class="rbs"><button class="rb gray" onclick="restAdd(15)">+15 giây</button><button class="rb orange" onclick="restEnd()">Bỏ qua</button></div>
+  <div class="sec"><div class="grp"><div class="row"><span class="tx"><small style="margin:0 0 2px">Tiếp theo</small><b id="rNext"></b></span></div></div></div>
+  <button class="lnk" onclick="ua();go('sos')">Bụng tức hoặc quặn? Thở SOS</button>
+</section>
+
+<!-- ============ THỞ (PACER) ============ -->
+<section class="screen" id="pacer">
+  <div class="mnav"><button class="tb" onclick="closeFull()">Đóng</button><div class="mt"><b id="pTitle">Thở 4–6</b><small id="pSub">5 phút</small></div><button class="tb r" onclick="toggleSound()" aria-label="Âm thanh"><svg class="ic"><use class="spk" href="#i-spk"/></svg></button></div>
+  <div class="orb"><div class="trk"></div><div class="disc" id="pDisc"></div><div class="num" id="pNum"></div></div>
+  <div class="phase" id="pPhase">Sẵn sàng</div>
+  <div class="hint" id="pHint"></div>
+  <div class="pbar"><i id="pBar"></i></div>
+  <div class="ptm"><span id="pEl">0:00</span><span id="pRem">−5:00</span></div>
+  <div class="seglbl">Nhịp hít – thở (giây)</div>
+  <div class="seg" id="pRhythm"><button data-v="6">4 – 6</button><button data-v="7">4 – 7</button><button data-v="8">4 – 8</button></div>
+  <div class="seglbl">Thời gian</div>
+  <div class="seg" id="pDur"><button data-v="3">3 phút</button><button data-v="5">5 phút</button><button data-v="10">10 phút</button></div>
+  <div class="rbs"><button class="rb gray" onclick="pCancel()">Huỷ</button><button class="rb green" id="pGo" onclick="pToggle()">Bắt đầu</button></div>
+</section>
+
+<!-- ============ SOS ============ -->
+<section class="screen" id="sos">
+  <div class="mnav"><button class="tb" onclick="closeFull()">Đóng</button><div class="mt"><b class="c-red">Thở SOS</b><small id="sCycle">Nhịp 1/3</small></div><button class="tb r" onclick="toggleSound()" aria-label="Âm thanh"><svg class="ic"><use class="spk" href="#i-spk"/></svg></button></div>
+  <div class="orb red"><div class="trk"></div><div class="disc" id="sDisc"></div><div class="num" id="sNum"></div></div>
+  <div class="phase" id="sPhase"></div>
+  <div class="hint" id="sHint"></div>
+  <div class="sec steps"><div class="grp" id="sSteps" style="--in:54px">
+    <div class="row"><span class="n">1</span><span class="tx"><b>Hít sâu một hơi qua mũi</b></span></div>
+    <div class="row"><span class="n">2</span><span class="tx"><b>Hít bồi thêm một hơi ngắn</b></span></div>
+    <div class="row"><span class="n">3</span><span class="tx"><b>Thở ra thật chậm qua miệng</b></span></div>
+  </div></div>
+  <div class="cyc" id="sDots"><i></i><i></i><i></i></div>
+  <div class="sec btns" id="sosEnd" hidden><button class="btn t-red" onclick="ua();openSos()">Thêm 1 lượt</button><button class="btn red" onclick="closeFull()">Xong</button></div>
+</section>
+
+<!-- ============ SAU BUỔI THỞ ============ -->
+<section class="screen" id="check">
+  <div class="mnav"><button class="tb" onclick="closeFull()">Bỏ qua</button><div class="mt"><b>Sau buổi thở</b></div><button class="tb r strong" onclick="saveCheck()">Lưu</button></div>
+  <div class="hero"><div class="big"><svg class="ic"><use href="#i-check"/></svg></div><h2 id="cTitle">Xong 5 phút</h2><p id="cSub"></p></div>
+  <div class="sec"><div class="cap">Cảm giác sau khi tập</div><div class="grp" id="cFeel">
+    <button class="row opt" data-v="0"><span class="tx"><b>Nhẹ bụng, bụng kêu ọc nhẹ</b><small>Dấu hiệu phế vị đã hoạt động</small></span><svg class="ic tick"><use href="#i-check"/></svg></button>
+    <button class="row opt" data-v="1"><span class="tx"><b>Bình thường</b></span><svg class="ic tick"><use href="#i-check"/></svg></button>
+    <button class="row opt" data-v="2"><span class="tx"><b>Hơi choáng</b><small>Lần sau chỉ hít khoảng 70% phổi, thở êm hơn</small></span><svg class="ic tick"><use href="#i-check"/></svg></button>
+  </div></div>
+  <div class="sec"><div class="cap">Nhịp tim (không bắt buộc)</div><div class="grp">
+    <label class="row"><span class="tx"><b>Trước khi thở</b></span><input class="nin" id="cHr0" inputmode="numeric" placeholder="—"><span class="unit">bpm</span></label>
+    <label class="row"><span class="tx"><b>Sau khi thở</b></span><input class="nin" id="cHr1" inputmode="numeric" placeholder="—"><span class="unit">bpm</span></label>
+  </div><div class="foot" id="cDelta">Đo bằng đồng hồ hoặc vòng đeo tay. Giảm 3–7 bpm là thở đúng.</div></div>
+  <div class="sec"><div class="cap">Dấu hiệu thư giãn</div><div class="grp">
+    <label class="row"><span class="tx"><b>Hơi thở êm, không phải hớp hơi</b></span><input type="checkbox" class="sw cSig"></label>
+    <label class="row"><span class="tx"><b>Vai cổ thả lỏng, trên rốn mềm</b></span><input type="checkbox" class="sw cSig"></label>
+    <label class="row"><span class="tx"><b>Nước bọt nhiều hơn, tay chân ấm</b></span><input type="checkbox" class="sw cSig"></label>
+  </div></div>
+</section>
+
+<!-- ============ TIẾN ĐỘ ============ -->
 <section class="screen" id="prog">
-  <h1>Tiến độ</h1>
-  <div class="sub" style="margin-bottom:16px">Tuần 1 · 21–27/12</div>
-  <div class="kpi">
-    <div class="card"><b>38′</b><small>phút thở</small></div>
-    <div class="card"><b style="color:var(--mint)">−5</b><small>bpm TB</small></div>
-    <div class="card"><b>3</b><small>lần SOS</small></div>
+  <header class="lthead"><div><div class="kick">Tuần 1 · 21–27 tháng 12</div><h1 class="lt">Tiến độ</h1></div></header>
+  <div class="sec s"><div class="grp stats">
+    <div><b>52<em>phút</em></b><small>Thở tuần này</small></div>
+    <div><b class="c-green">−5<em>bpm</em></b><small>Nhịp tim sau thở</small></div>
+    <div><b>3/4</b><small>Buổi tạ</small></div>
+  </div></div>
+  <div class="sec">
+    <div class="sh"><h2>Phút thở mỗi ngày</h2></div>
+    <div class="grp pad"><div class="chart">
+      <div class="goal" style="bottom:133px"><span>Mục tiêu 13 phút</span></div>
+      <div class="b"><i style="height:111px"></i><span>T2</span></div>
+      <div class="b"><i style="height:128px"></i><span>T3</span></div>
+      <div class="b"><i style="height:111px"></i><span>T4</span></div>
+      <div class="b"><i style="height:34px"></i><span>T5</span></div>
+      <div class="b"><i style="height:3px;opacity:.3"></i><span>T6</span></div>
+      <div class="b"><i style="height:3px;opacity:.3"></i><span>T7</span></div>
+      <div class="b"><i style="height:3px;opacity:.3"></i><span>CN</span></div>
+    </div></div>
   </div>
-  <div class="card" style="margin-top:12px">
-    <div class="row" style="justify-content:space-between"><b>Phút thở mỗi ngày</b><span class="sub">mục tiêu 13′</span></div>
-    <div class="bars">
-      <div><i style="height:92%"></i><small>T2</small></div>
-      <div><i style="height:100%"></i><small>T3</small></div>
-      <div class="t"><i style="height:40%"></i><small>T4</small></div>
-      <div><i style="height:3%;opacity:.25"></i><small>T5</small></div>
-      <div><i style="height:3%;opacity:.25"></i><small>T6</small></div>
-      <div><i style="height:3%;opacity:.25"></i><small>T7</small></div>
-      <div><i style="height:3%;opacity:.25"></i><small>CN</small></div>
+  <div class="sec">
+    <div class="sh"><h2>Giấc ngủ</h2></div>
+    <div class="grp pad">
+      <div class="tx"><b>Có tỉnh lúc 4h–5h30 không?</b></div>
+      <div class="sl7"><div><span>T2</span><i class="y"></i></div><div><span>T3</span><i class="n"></i></div><div><span>T4</span><i class="n"></i></div><div><span>T5</span><i></i></div><div><span>T6</span><i></i></div><div><span>T7</span><i></i></div><div><span>CN</span><i></i></div></div>
+      <div class="legend"><span><i style="background:var(--indigo)"></i>Ngủ xuyên đêm</span><span><i style="background:var(--red)"></i>Tỉnh sớm</span></div>
     </div>
   </div>
-  <div class="card" style="margin-top:12px">
-    <b>Giấc ngủ — có tỉnh lúc 4h–5h30?</b>
-    <div class="sleep">
-      <div class="y">T2<i>✕</i></div><div class="n">T3<i>✓</i></div><div class="q">T4<i>?</i></div><div class="q">T5<i></i></div><div class="q">T6<i></i></div><div class="q">T7<i></i></div><div class="q">CN<i></i></div>
+  <div class="sec">
+    <div class="sh"><h2>Mức tạ</h2></div>
+    <div class="grp">
+      <div class="row"><span class="tx"><b>Đẩy ngực tạ đơn</b><small>Thứ Hai · 3 × 12</small></span><span class="val">14 kg</span></div>
+      <div class="row"><span class="tx"><b>Squat ôm tạ trước ngực</b><small>Thứ Ba · 3 × 10</small></span><span class="val">16 kg</span></div>
+      <div class="row"><span class="tx"><b>Kéo cáp ngồi</b><small>Thứ Hai · 3 × 12</small></span><span class="val">30 kg</span></div>
+      <div class="row"><span class="tx"><b>Chèo tạ đơn 1 tay</b><small>Thứ Năm · 3 × 10</small></span><span class="val">16 kg</span></div>
     </div>
-    <div class="row" style="margin-top:12px;gap:8px">
-      <button class="btn ghost" style="padding:11px;font-size:14px">😴 Ngủ xuyên đêm</button>
-      <button class="btn ghost" style="padding:11px;font-size:14px">⏰ Có tỉnh sớm</button>
+    <div class="foot">Số lần phải nín thở vì tạ nặng tuần này: 0.</div>
+  </div>
+  <div class="sec">
+    <div class="sh"><h2>Lộ trình thở</h2></div>
+    <div class="grp" style="--in:54px">
+      <div class="row top"><span class="wkn cur tl">1</span><span class="tx"><b>Tạo thói quen</b><small>Thở 4–6: 5 phút × 2 lần/ngày · khung sườn 3 phút buổi tối</small></span><span class="tag" style="background:var(--teal-t);color:var(--teal)">Tuần này</span></div>
+      <div class="row top"><span class="wkn">2</span><span class="tx"><b>Kéo dài thở ra</b><small>5 phút sáng + 8–10 phút tối · nâng dần lên 4–7 hoặc 4–8</small></span></div>
+      <div class="row top"><span class="wkn">3</span><span class="tx"><b>Thành phản xạ (tuần 3–4)</b><small>10 phút tối · dùng khi nghỉ giữa hiệp, khi tỉnh sớm · SOS ngay khi chớm bực</small></span></div>
     </div>
   </div>
-  <h2>Lộ trình 4 tuần</h2>
-  <div class="road">
-    <div class="st cur"><div class="n">1</div><div><b>Tuần 1 · Tạo thói quen</b><p>Bài 1: 5′ × 2 lần · Bài 2: 3′ tối · nhịp 4–6</p></div></div>
-    <div class="st"><div class="n">2</div><div><b>Tuần 2 · Kéo dài thở ra</b><p>5′ sáng + 8–10′ tối · nâng lên 4–7 / 4–8</p></div></div>
-    <div class="st"><div class="n">3</div><div><b>Tuần 3–4 · Thành phản xạ</b><p>10′ tối · dùng khi nghỉ gym, khi tỉnh sớm · SOS khi chớm bực</p></div></div>
-  </div>
+  <div class="foot" style="margin:18px 20px 0">Số liệu trang này đang là dữ liệu mẫu để xem giao diện. Bản thật sẽ lấy từ nhật ký tập.</div>
+</section>
+
+<!-- ============ CÀI ĐẶT ============ -->
+<section class="screen" id="settings">
+  <div class="backbar"><button class="back" onclick="go(lastTab)"><svg class="bk"><use href="#i-back"/></svg>Quay lại</button></div>
+  <header class="lthead tight"><div><h1 class="lt">Cài đặt</h1></div></header>
+  <div class="sec s"><div class="cap">Giao diện</div><div class="grp pad"><div class="seg m0" id="stTheme"><button data-v="auto">Tự động</button><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div></div>
+    <div class="foot">Tự động: đổi theo chế độ Sáng/Tối của iPhone. Bấm nút mặt trăng ở màn hình Hôm nay để đổi nhanh.</div></div>
+  <div class="sec"><div class="cap">Khi tập thở</div><div class="grp">
+    <div class="row"><span class="tx"><b>Nhịp mặc định</b></span><div class="seg sm m0" id="stRhythm"><button data-v="6">4–6</button><button data-v="7">4–7</button><button data-v="8">4–8</button></div></div>
+    <label class="row"><span class="tx"><b>Chuông báo chuyển pha</b></span><input type="checkbox" class="sw" id="stSound"></label>
+    <label class="row"><span class="tx"><b>Giữ màn hình sáng khi tập</b></span><input type="checkbox" class="sw" id="stWake"></label>
+  </div><div class="foot">iPhone không cho ứng dụng web rung máy, nên app báo chuyển pha bằng tiếng chuông trầm. Gạt im lặng sẽ tắt tiếng.</div></div>
+  <div class="sec"><div class="cap">Nhắc lịch</div><div class="grp">
+    <div class="row"><span class="tx"><b>12:30 · Sau bữa trưa</b></span><input type="checkbox" class="sw" disabled></div>
+    <div class="row"><span class="tx"><b>21:30 · Khung sườn 360°</b></span><input type="checkbox" class="sw" disabled></div>
+    <div class="row"><span class="tx"><b>22:45 · Trước khi ngủ</b></span><input type="checkbox" class="sw" disabled></div>
+  </div><div class="foot">Sắp có.</div></div>
+  <div class="sec"><div class="grp"><button class="row" onclick="resetData()"><span class="tx"><b class="c-red">Xoá dữ liệu đã lưu</b></span></button></div></div>
 </section>
 
 <nav class="tabs">
-  <a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Hôm nay</a>
-  <a href="#lib" data-t="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Bài tập</a>
-  <a href="#gym" data-t="gym"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Gym</a>
-  <a href="#prog" data-t="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tiến độ</a>
+  <a href="#home" data-t="home"><svg class="ic"><use href="#i-home"/></svg>Hôm nay</a>
+  <a href="#lib" data-t="lib"><svg class="ic"><use href="#i-wind"/></svg>Bài thở</a>
+  <a href="#gym" data-t="gym"><svg class="ic"><use href="#i-dumb"/></svg>Gym</a>
+  <a href="#prog" data-t="prog"><svg class="ic"><use href="#i-chart"/></svg>Tiến độ</a>
 </nav>
+<div class="toast" id="toast"></div>
 
 <script>
-// MOCKUP: chỉ chuyển màn hình, chưa có logic thật.
-const FULL = ['pacer','sos','check'];
-function go(id){ location.hash = id; }
-function show(){
-  const id = (location.hash.slice(1) || 'home');
-  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === id));
-  document.body.classList.toggle('full', FULL.includes(id));
-  scrollTo(0,0);
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const Q = new URLSearchParams(location.search);
+const OFF = Q.get('now') ? new Date(Q.get('now')).getTime() - Date.now() : 0;
+const now = () => new Date(Date.now() + OFF);
+const S = {
+  get(k, d) { try { const v = localStorage.getItem('hitho:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('hitho:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const pad = n => String(n).padStart(2, '0');
+const mmss = s => Math.floor(s / 60) + ':' + pad(Math.floor(s % 60));
+const dk = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const WD = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+const DAYFULL = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'];
+const gidx = d => (d.getDay() + 6) % 7;
+const ico = (id, cls = 'ic') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+const CHEV = '<svg class="chev"><use href="#i-chev"/></svg>';
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+/* ---------- Giao diện Sáng / Tối ---------- */
+const themePref = () => Q.get('theme') || localStorage.getItem('hitho-theme') || 'auto';
+function applyTheme() {
+  let t = themePref();
+  if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  $('#metaTheme').content = t === 'dark' ? '#000000' : '#F2F2F7';
+  $$('.thico').forEach(u => u.setAttribute('href', t === 'dark' ? '#i-sun' : '#i-moon'));
 }
-addEventListener('hashchange', show); show();
+function setTheme(p) { localStorage.setItem('hitho-theme', p); applyTheme(); renderSettings(); }
+function toggleTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  setTheme(dark ? 'light' : 'dark');
+  toast(dark ? 'Đã chuyển sang giao diện Sáng' : 'Đã chuyển sang giao diện Tối');
+}
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) {}
+
+/* ---------- Chương trình gym ---------- */
+// [tên, tên tiếng Anh, hiệp × rep, nghỉ, nhịp thở, lưu ý, cách làm]
+const W = [
+ {d:'T2', t:'lift', name:'Thân trên A', focus:'Ngực, lưng, vai', min:42, ex:[
+  ['Đẩy ngực tạ đơn ghế phẳng','Dumbbell Bench Press','3 × 8–12','90s','Thở ra khi đẩy tạ lên','','Bả vai ép xuống ghế, hạ tạ ngang giữa ngực, khuỷu tay chếch khoảng 45° so với thân.'],
+  ['Kéo cáp ngồi','Seated Cable Row','3 × 10–12','90s','Thở ra khi kéo cáp về','','Ngồi thẳng, kéo tay cầm về phía rốn, ép hai bả vai lại; không ngả người ra sau.'],
+  ['Đẩy vai tạ đơn ngồi tựa lưng','Seated Dumbbell Shoulder Press','3 × 10–12','90s','Thở ra khi đẩy tạ lên','','Lưng tựa sát ghế, đẩy tạ thẳng lên trên đầu, hạ xuống ngang tai.'],
+  ['Kéo xô tay rộng','Lat Pulldown','3 × 10–12','75s','Thở ra khi kéo xuống','','Kéo thanh về trên ngực, khuỷu tay hướng xuống sườn; không giật người.'],
+  ['Cuốn tay trước + đẩy cáp tay sau','Biceps Curl + Triceps Pushdown, làm liền 2 bài','2 × 12–15','60s','Thở ra khi co hoặc đẩy','','Làm liền 2 bài rồi mới nghỉ. Khuỷu tay giữ sát thân, không đung đưa người.'],
+  ['Dead bug','Core chống ưỡn lưng','2 × 8 /bên','45s','Thở ra hết khi duỗi tay chân','','Nằm ngửa, lưng dưới áp sàn; duỗi tay và chân đối diện, thở ra hết rồi mới thu về.']]},
+ {d:'T3', t:'lift', name:'Thân dưới A', focus:'Đùi trước, mông', min:42, ex:[
+  ['Squat ôm tạ trước ngực','Goblet Squat','3 × 10','90s','Hít khi xuống, thở ra khi đứng lên','Chỉ xuống tới đùi song song sàn','Ôm tạ sát ngực, gối mở theo hướng mũi chân, lưng thẳng.'],
+  ['RDL tạ đơn','Romanian Deadlift','3 × 10','90s','Thở ra khi đứng thẳng lên','','Gối hơi chùng, đẩy hông ra sau, tạ trượt sát đùi; lưng luôn phẳng.'],
+  ['Lunge lùi tạ đơn','Reverse Lunge','2 × 8 /chân','75s','Thở ra khi đạp đứng lên','','Bước lùi một bước dài, gối sau gần chạm sàn, đạp gót chân trước để đứng lên.'],
+  ['Cuốn đùi sau máy ngồi','Seated Leg Curl','3 × 12','60s','Thở ra khi cuốn','Không dùng máy nằm sấp vì đè bụng','Đệm chặn trên gối, cuốn gót về dưới ghế, thả về chậm 2 giây.'],
+  ['Nhón bắp chân đứng','Standing Calf Raise','2 × 15','45s','Thở ra khi nhón lên','','Nhón cao hết cỡ, giữ 1 giây, hạ chậm.'],
+  ['Plank nghiêng','Side Plank','2 × 20–30s /bên','45s','Thở đều 4–6, không nín','','Khuỷu tay dưới vai, người thành một đường thẳng từ đầu tới chân.']]},
+ {d:'T4', t:'cardio', name:'Cardio Zone 2', focus:'Tim mạch, giãn cơ', min:40, ex:[
+  ['Đi bộ dốc máy chạy','Dốc 6–10%, 5–5,5 km/h, hoặc đạp xe','25–30′','','Thở mũi được suốt buổi là đúng Zone 2','','Không vịn tay vào máy; nói chuyện được thành câu là đúng cường độ.'],
+  ['Giãn cơ và mobility','Mèo–bò, mở ngực, giãn cơ gập hông, xoay cột sống nằm','10′','','Thở ra khi vào sâu tư thế','','Mỗi động tác khoảng 1 phút, không ép tới đau.'],
+  ['Thở 4–6','Hạ nhịp tim cuối buổi','5′','','Ngồi thẳng lưng','','']]},
+ {d:'T5', t:'lift', name:'Thân trên B', focus:'Lưng, ngực dốc, vai sau', min:42, ex:[
+  ['Đẩy ngực dốc tạ đơn','Incline Dumbbell Press · ghế 30°','3 × 8–12','90s','Thở ra khi đẩy tạ lên','','Hạ tạ ngang ngực trên, đẩy chếch lên trên, không khoá cứng khuỷu tay.'],
+  ['Chèo tạ đơn 1 tay','One-arm Dumbbell Row','3 × 10 /bên','60s','Thở ra khi kéo tạ lên','','Tay và gối cùng bên chống ghế, lưng phẳng; kéo khuỷu tay về phía hông, hạ tạ chậm 2 giây.'],
+  ['Kéo xô tay hẹp','Close-grip Pulldown','3 × 10–12','75s','Thở ra khi kéo xuống','','Kéo tay cầm về ngực trên, ép bả vai xuống và ra sau.'],
+  ['Dang tạ ngang','Lateral Raise','3 × 12–15','60s','Thở ra khi nâng tạ','','Khuỷu hơi cong, nâng tạ tới ngang vai, không nhún vai.'],
+  ['Kéo cáp mặt','Face Pull','2 × 15','60s','Thở ra khi kéo về','','Dây cáp ngang mặt, kéo về phía trán, tách hai tay ra hai bên tai.'],
+  ['Pallof press','Core chống xoay','2 × 10 /bên','45s','Thở ra khi đẩy cáp ra','','Đứng nghiêng với máy cáp, đẩy tay thẳng ra trước, giữ thân không bị kéo xoay.']]},
+ {d:'T6', t:'lift', name:'Thân dưới B', focus:'Đùi sau, mông', min:42, ex:[
+  ['Đạp đùi máy','Leg Press','3 × 12','90s','Thở ra khi đạp lên','Gối hạ khoảng 90°, không ép đùi sát bụng','Chân rộng bằng vai, cả bàn chân áp bàn đạp.'],
+  ['Kéo cáp giữa hai chân','Cable Pull-through','3 × 12','75s','Thở ra khi đẩy hông tới','','Quay lưng về máy, dây cáp giữa hai chân; đẩy hông ra sau rồi siết mông đứng thẳng.'],
+  ['Bước bục tạ đơn','Dumbbell Step-up','2 × 10 /chân','75s','Thở ra khi bước lên','','Bục cao ngang gối, đạp gót chân trên để bước lên, không nhún chân dưới.'],
+  ['Đá đùi trước máy','Leg Extension','3 × 12–15','60s','Thở ra khi đá lên','','Đá thẳng gối, giữ 1 giây trên đỉnh, hạ chậm.'],
+  ['Nhón bắp chân ngồi','Seated Calf Raise','2 × 15','45s','Thở ra khi nhón lên','','Đệm đặt trên đùi, nhón hết cỡ rồi hạ sâu, chậm.'],
+  ['Bird dog','Core chống xoay','2 × 8 /bên','45s','Thở ra khi duỗi tay chân','','Chống tay và gối, duỗi tay chân đối diện thành một đường thẳng, hông không xoay.']]},
+ {d:'T7', t:'cardio', name:'Cardio nhẹ', focus:'Đi bộ hoặc đạp xe ngoài trời, tuỳ chọn', min:35, ex:[
+  ['Đi bộ nhanh hoặc đạp xe','Zone 2 ngoài trời','30–40′','','Thở mũi, nói chuyện được thành câu','',''],
+  ['Thở khung sườn 360°','Thả lỏng cuối buổi','3′','','Hai tay ôm sườn dưới','','']]},
+ {d:'CN', t:'rest', name:'Nghỉ', focus:'Không tập gym, chỉ thở theo lịch', min:0, ex:[]}
+];
+const PROG = [
+  ['Làm quen', 'Nhẹ: làm xong còn dư ~4 rep', 'RPE 6 · 2–3 hiệp · học kỹ thuật và nhịp thở 2 thì, ghi lại mức tạ'],
+  ['Tăng dần', 'Vừa: còn dư ~3 rep', 'RPE 7 · 3 hiệp · đủ rep tối đa ở cả 3 hiệp thì tăng tạ nhỏ nhất'],
+  ['Khá nặng', 'Khá nặng: còn dư ~2 rep', 'RPE 8 · 3 hiệp · vẫn phải thở êm'],
+  ['Giảm tải', 'Giảm tải: giữ mức tạ tuần 3', '2 hiệp · cho cơ và dạ dày hồi phục; tuần sau lặp lại với tạ mới']
+];
+const SAFE = [
+  ['minus', 'red', 'Phải nín thở mới đẩy nổi rep cuối', 'Tạ quá nặng, giảm 10%'],
+  ['minus', 'red', 'Tức hoặc quặn vùng thượng vị', 'Dừng hiệp, thở SOS 2–3 nhịp, đổi bài nhẹ hơn hoặc dừng buổi'],
+  ['minus', 'red', 'Không tập gập bụng', 'Crunch, sit-up, nâng chân treo xà, Russian twist'],
+  ['minus', 'red', 'Không nằm sấp đè bụng', 'Máy cuốn đùi nằm, chèo tựa ngực, ghế dốc đầu thấp, đẩy tạ tối đa'],
+  ['okc', 'green', 'Core thay thế', 'Dead bug, bird dog, plank nghiêng, Pallof press'],
+  ['okc', 'green', 'Tập lúc bụng nhẹ', 'Uống từng ngụm nhỏ; không uống nước có ga, cà phê đặc lúc đói']
+];
+
+/* ---------- Tuần tập ---------- */
+function monday(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - gidx(x)); return x; }
+function weekNo() {
+  const m = monday(now());
+  let st = S.get('start');
+  if (!st) { st = dk(m); S.set('start', st); }
+  const w = Math.floor((m - new Date(st + 'T00:00:00')) / (7 * 864e5)) + 1;
+  return Math.max(1, w);
+}
+const wk4 = () => (weekNo() - 1) % 4;
+
+/* ---------- Lịch trong ngày ---------- */
+function todayItems(d) {
+  const g = W[gidx(d)], list = [];
+  if (g.t !== 'rest') list.push({ t: '06:30', k: 'gym', c: 'orange', title: g.t === 'lift' ? 'Gym · ' + g.name : g.name,
+    sub: (g.t === 'lift' ? g.ex.length + ' bài · ' : g.focus + ' · ') + '~' + g.min + ' phút', act: 'ses/' + gidx(d) });
+  list.push(
+    { t: '07:15', k: 'b', c: 'teal', title: 'Thở 4–6 sau tập', sub: '3–5 phút · hạ nhịp tim trước khi ăn sáng', act: 'pacer/r46/5' },
+    { t: '12:30', k: 'b', c: 'teal', title: 'Thở 4–6 sau bữa trưa', sub: '5 phút · ngồi tựa lưng nhẹ', act: 'pacer/r46/5' },
+    { t: '21:30', k: 'b', c: 'blue', title: 'Thở khung sườn 360°', sub: '3 phút · cách bữa tối ít nhất 2 tiếng', act: 'pacer/rib/3' },
+    { t: '22:45', k: 'b', c: 'indigo', title: 'Thở 4–6 trước khi ngủ', sub: '5–10 phút · nằm ngửa hoặc nghiêng trái', act: 'pacer/r46/10' });
+  return list;
+}
+const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
+let pending = null;
+function launch(i) {
+  const d = now(), it = todayItems(d)[i];
+  if (!it) return;
+  if (it.k === 'gym') { go(it.act); return; }
+  pending = { key: dk(d), i };
+  go(it.act);
+}
+function markDone(key, i, on = true) {
+  const done = S.get('done:' + key, []);
+  const has = done.includes(i);
+  if (on && !has) done.push(i);
+  if (!on && has) done.splice(done.indexOf(i), 1);
+  S.set('done:' + key, done);
+}
+function toggleDone(i) {
+  const key = dk(now()), on = !S.get('done:' + key, []).includes(i);
+  markDone(key, i, on);
+  renderHome();
+}
+function sleepAns(v) {
+  const sl = S.get('sleep', {}); sl[dk(now())] = v; S.set('sleep', sl);
+  toast(v ? 'Đã ghi: có tỉnh sớm' : 'Đã ghi: ngủ xuyên đêm');
+  renderHome();
+}
+
+function renderHome() {
+  const d = now(), h = d.getHours(), key = dk(d), items = todayItems(d), done = S.get('done:' + key, []);
+  $('#hDate').textContent = `${WD[d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1} · ${pad(h)}:${pad(d.getMinutes())}`;
+  $('#hSleep').hidden = !(h >= 4 && h < 11 && S.get('sleep', {})[key] == null);
+  const mins = h * 60 + d.getMinutes();
+  let ni = items.findIndex((it, i) => !done.includes(i) && toMin(it.t) + (it.k === 'gym' ? 45 : 30) >= mins);
+  const nx = $('#hNext');
+  if (ni < 0) {
+    nx.innerHTML = `<div class="k c-indigo">Hết lịch hôm nay</div><div class="t">Ngủ ngon</div>
+      <div class="s">Nếu tỉnh lúc 4h–5h30, mở Thở 4–6 ngay trên giường.</div>
+      <div class="btns"><button class="btn indigo" onclick="ua();go('pacer/r46/10')">Thở 4–6 · 10 phút</button></div>`;
+  } else {
+    const it = items[ni], g = W[gidx(d)];
+    if (it.k === 'gym') {
+      nx.innerHTML = `<div class="k c-orange">Gym · ${it.t}</div><div class="t">${g.name}</div><div class="s">${g.focus} · ${it.sub}</div>
+        ${g.t === 'lift' ? `<div class="l">${g.ex.map(e => e[0]).join(' · ')}</div>` : ''}
+        <div class="btns"><button class="btn t-orange" onclick="go('${it.act}')">Xem bài</button><button class="btn orange" onclick="ua();startWorkout(${gidx(d)})">Bắt đầu</button></div>`;
+    } else {
+      nx.innerHTML = `<div class="k c-${it.c}">Thở · ${it.t}</div><div class="t">${it.title}</div><div class="s">${it.sub}</div>
+        <div class="btns"><button class="btn ${it.c === 'blue' ? '' : it.c}" onclick="ua();launch(${ni})">Bắt đầu</button></div>`;
+    }
+  }
+  $('#hCount').textContent = `${done.length}/${items.length} xong`;
+  $('#hList').innerHTML = items.map((it, i) => {
+    const on = done.includes(i);
+    return `<div class="row ${on ? 'done' : ''}"><span class="tm"${i === ni ? ` style="color:var(--${it.c})"` : ''}>${it.t}</span>
+      <a class="tx" onclick="ua();launch(${i})"><b>${it.title}</b><small>${it.sub}</small></a>
+      <button class="ck ${on ? 'on bg-' + it.c : ''}" onclick="toggleDone(${i})" aria-label="Đánh dấu xong">${ico('check')}</button></div>`;
+  }).join('');
+  const m = monday(d), w = wk4();
+  $('#hWeekLbl').textContent = `Tuần ${w + 1} · ${['Tạo thói quen', 'Kéo dài thở ra', 'Thành phản xạ', 'Thành phản xạ'][w]}`;
+  $('#hWeek').innerHTML = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((l, i) => {
+    const x = new Date(m); x.setDate(m.getDate() + i);
+    const n = S.get('done:' + dk(x), []).length, tot = todayItems(x).length;
+    return `<div><span class="${i === gidx(d) ? 'today' : ''}">${l}</span><i class="${n >= tot ? 'full' : n > 0 ? 'part' : ''}"></i></div>`;
+  }).join('');
+}
+
+/* ---------- Gym ---------- */
+function renderGym() {
+  const d = now(), gi = gidx(d), g = W[gi], w = wk4();
+  $('#gKick').textContent = `Tuần ${w + 1}/4 · ${PROG[w][0]}`;
+  const tg = $('#gToday');
+  if (g.t === 'rest') {
+    tg.innerHTML = `<div class="k c-indigo">Hôm nay · Chủ Nhật</div><div class="t">Nghỉ</div><div class="s">Không tập gym. Vẫn thở theo lịch 12:30, 21:30, 22:45.</div>`;
+  } else {
+    tg.innerHTML = `<div class="k c-orange">Hôm nay · 06:30–07:15</div><div class="t">${g.name}</div>
+      <div class="s">${g.focus}${g.t === 'lift' ? ' · ' + g.ex.length + ' bài' : ''} · ~${g.min} phút</div>
+      <div class="btns"><button class="btn t-orange" onclick="go('ses/${gi}')">Xem bài</button><button class="btn orange" onclick="ua();startWorkout(${gi})">Bắt đầu</button></div>`;
+  }
+  $('#gDays').innerHTML = W.map((s, i) => `<a class="row" onclick="go('ses/${i}')">
+    <span class="dc ${i === gi ? 'today' : ''} ${s.t === 'rest' && i !== gi ? 'rest' : ''}">${s.d}</span>
+    <span class="tx"><b>${s.name}</b><small>${s.focus}</small></span>
+    <span class="val">${s.t === 'lift' ? s.ex.length + ' bài' : s.t === 'cardio' ? s.min + '′' : ''}</span>${CHEV}</a>`).join('');
+  $('#gProg').innerHTML = PROG.map((p, i) => `<div class="row top"><span class="wkn ${i === w ? 'cur' : ''}">${i + 1}</span>
+    <span class="tx"><b>${p[1]}</b><small>${p[2]}</small></span>${i === w ? '<span class="tag">Tuần này</span>' : ''}</div>`).join('');
+  $('#gSafe').innerHTML = SAFE.map(s => `<div class="row top"><svg class="ic si c-${s[1]}"><use href="#i-${s[0]}"/></svg>
+    <span class="tx"><b>${s[2]}</b><small>${s[3]}</small></span></div>`).join('');
+}
+
+const lc1 = s => s ? s[0].toLowerCase() + s.slice(1) : s;
+function renderSes(i) {
+  if (!(i >= 0 && i < 7)) i = gidx(now());
+  const g = W[i], lift = g.t === 'lift';
+  $('#sKick').textContent = DAYFULL[i] + (g.t !== 'rest' ? ' · 06:30–07:15' : '');
+  $('#sName').textContent = g.name;
+  $('#sFocus').textContent = g.t === 'rest' ? g.focus : `${g.focus} · ~${g.min} phút`;
+  $('#sStartWrap').hidden = g.t === 'rest';
+  $('#sStart').textContent = i === gidx(now()) ? 'Bắt đầu buổi tập' : 'Tập buổi này ngay';
+  $('#sStart').onclick = () => { ua(); startWorkout(i); };
+  $('#sWarm').hidden = !lift;
+  $('#sEnd').hidden = !lift;
+  $('#sListCap').textContent = lift ? 'Bài chính' : 'Nội dung';
+  $('#sList').innerHTML = g.t === 'rest'
+    ? `<div class="row"><span class="tx"><b>Nghỉ hoàn toàn</b><small>Ngủ đủ, đi bộ nhẹ nếu muốn. Vẫn thở theo lịch trong ngày.</small></span></div>`
+    : g.ex.map((e, k) => `<div class="row top"><span class="exn">${k + 1}</span><div class="tx"><b>${e[0]}</b><small>${e[1]}</small>
+      <span class="exm"><em>${e[2]}</em>${e[3] ? ' · nghỉ ' + e[3] : ''}${e[4] ? ' · ' + lc1(e[4]) : ''}</span>
+      ${e[5] ? `<span class="exw">${e[5]}</span>` : ''}</div></div>`).join('');
+}
+
+/* ---------- Âm báo, giữ màn hình ---------- */
+let AC = null, WL = null;
+function ua() {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state !== 'running') AC.resume();
+    const b = AC.createBuffer(1, 1, 22050), s = AC.createBufferSource();
+    s.buffer = b; s.connect(AC.destination); s.start(0);
+  } catch (e) {}
+}
+function tone(up) {
+  if (S.get('sound', true) && AC) {
+    try {
+      const t = AC.currentTime, g = AC.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+      g.connect(AC.destination);
+      [[up ? 392 : 294, 1], [(up ? 392 : 294) * 2.01, 0.25]].forEach(([f, v]) => {
+        const o = AC.createOscillator(), og = AC.createGain();
+        o.type = 'sine'; o.frequency.value = f; og.gain.value = v;
+        o.connect(og); og.connect(g); o.start(t); o.stop(t + 1.7);
+      });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+}
+function toggleSound() {
+  const on = !S.get('sound', true); S.set('sound', on); syncSpk();
+  if (on) ua();
+  toast(on ? 'Đã bật chuông' : 'Đã tắt chuông');
+}
+function syncSpk() { $$('.spk').forEach(u => u.setAttribute('href', S.get('sound', true) ? '#i-spk' : '#i-mute')); }
+async function wake(on) {
+  try {
+    if (on && S.get('wake', true) && navigator.wakeLock && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); }
+    if (!on && WL) { const l = WL; WL = null; await l.release(); }
+  } catch (e) { WL = null; }
+}
+function freeze(el) { const t = getComputedStyle(el).transform; el.style.transition = 'none'; el.style.transform = t; }
+function setSeg(sel, v) { $$(sel + ' button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))); }
+
+/* ---------- Thở 4–6 / khung sườn ---------- */
+// Vòng thở tính theo thời gian thực (requestAnimationFrame), không phụ thuộc CSS transition.
+const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+const P = { mode: 'r46', inS: 4, outS: 6, pend: 0, dur: 300, el: 0, base: 0, cs: 0, ph: -1, sec: -1, cyc: 0, run: false, raf: 0 };
+const pTitle = () => P.mode === 'rib' ? 'Thở khung sườn 360°' : `Thở 4–${P.pend || P.outS}`;
+function openPacer(mode, mins, auto) {
+  Object.assign(P, { mode: mode === 'rib' ? 'rib' : 'r46', outS: S.get('rhythm', 6), pend: 0, dur: mins * 60, el: 0, cs: 0, ph: -1, sec: -1, cyc: 0, run: false });
+  $('#pTitle').textContent = pTitle();
+  $('#pSub').textContent = mins + ' phút';
+  setSeg('#pRhythm', P.outS); setSeg('#pDur', mins);
+  $('#pDisc').style.transform = 'scale(.42)';
+  $('#pNum').textContent = '';
+  $('#pPhase').textContent = 'Sẵn sàng';
+  $('#pHint').textContent = P.mode === 'rib' ? 'Ngồi thẳng, hai tay ôm hai bên sườn dưới' : 'Ngồi thẳng lưng hoặc nằm ngửa, thả lỏng vai';
+  pTimes(); goBtn('Bắt đầu', 'green'); syncSpk();
+  if (auto) pStart();
+}
+function goBtn(l, c) { const b = $('#pGo'); b.textContent = l; b.className = 'rb ' + c; }
+function pText(ph) {
+  $('#pPhase').textContent = ph === 0 ? 'Hít vào' : 'Thở ra';
+  $('#pHint').textContent = ph === 0
+    ? (P.mode === 'rib' ? 'qua mũi · bụng và hai bên sườn cùng nở' : 'êm qua mũi · bụng phình tự nhiên')
+    : (P.mode === 'rib' ? 'khung sườn thu êm lại' : 'thật chậm · bụng xẹp từ từ');
+}
+function pLoop() {
+  if (!P.run) return;
+  P.el = (performance.now() - P.base) / 1000;
+  while (P.el - P.cs >= P.inS + P.outS) {
+    P.cs += P.inS + P.outS; P.cyc++;
+    if (P.pend) { P.outS = P.pend; P.pend = 0; }
+    if (P.cs >= P.dur) { P.el = P.cs; pTimes(); return pFinish(); }
+  }
+  const t = P.el - P.cs, ph = t < P.inS ? 0 : 1, pt = ph ? t - P.inS : t, s = ph ? P.outS : P.inS, k = ease(Math.min(1, pt / s));
+  $('#pDisc').style.transform = `scale(${(ph ? 1 - .58 * k : .42 + .58 * k).toFixed(4)})`;
+  if (ph !== P.ph) { P.ph = ph; pText(ph); tone(ph === 0); }
+  const sec = Math.min(s, Math.floor(pt) + 1);
+  if (sec !== P.sec) { P.sec = sec; $('#pNum').textContent = sec; pTimes(); }
+  P.raf = requestAnimationFrame(pLoop);
+}
+function pTimes() {
+  const el = Math.floor(P.el);
+  $('#pBar').style.width = Math.min(100, el / P.dur * 100) + '%';
+  $('#pEl').textContent = mmss(el);
+  $('#pRem').textContent = '−' + mmss(Math.max(0, P.dur - el));
+}
+function pStart() { if (P.run) return; P.run = true; P.base = performance.now() - P.el * 1000; P.ph = -1; P.sec = -1; wake(true); goBtn('Tạm dừng', 'orange'); P.raf = requestAnimationFrame(pLoop); }
+function pPause() { P.run = false; cancelAnimationFrame(P.raf); goBtn('Tiếp tục', 'green'); $('#pPhase').textContent = 'Tạm dừng'; wake(false); }
+function pToggle() { ua(); P.run ? pPause() : pStart(); }
+function pCancel() { stopAll(); openPacer(P.mode, P.dur / 60); }
+let LAST = null;
+function pFinish() { stopAll(); LAST = { title: pTitle(), min: Math.max(1, Math.round(P.el / 60)), cyc: P.cyc }; tone(false); go('check'); }
+$('#pRhythm').onclick = e => { const b = e.target.closest('button'); if (!b) return; const v = +b.dataset.v; S.set('rhythm', v); setSeg('#pRhythm', v); if (P.el > 0) P.pend = v; else P.outS = v; $('#pTitle').textContent = pTitle(); };
+$('#pDur').onclick = e => { const b = e.target.closest('button'); if (!b) return; P.dur = +b.dataset.v * 60; setSeg('#pDur', +b.dataset.v); $('#pSub').textContent = b.dataset.v + ' phút'; pTimes(); };
+
+/* ---------- SOS: thở dài sinh lý ---------- */
+const SOSP = [
+  { l: 'Hít sâu', h: 'một hơi qua mũi · bụng phình lên', s: 2, a: .42, b: .8 },
+  { l: 'Hít bồi thêm', h: 'một hơi ngắn nữa qua mũi', s: 1, a: .8, b: 1 },
+  { l: 'Thở ra thật chậm', h: 'dài qua miệng đến khi xẹp bụng', s: 7, a: 1, b: .42 }
+];
+const SO = { c: -1, p: -1, sec: -1, base: 0, run: false, raf: 0 };
+function openSos() {
+  stopAll();
+  Object.assign(SO, { c: -1, p: -1, sec: -1, base: performance.now(), run: true });
+  $('#sDisc').style.transform = 'scale(.42)';
+  $('#sosEnd').hidden = true; syncSpk(); wake(true);
+  SO.raf = requestAnimationFrame(sosLoop);
+}
+function sosLoop() {
+  if (!SO.run) return;
+  const e = (performance.now() - SO.base) / 1000, c = Math.floor(e / 10);
+  if (c >= 3) return sosDone();
+  let t = e - c * 10, p = 0;
+  while (p < 2 && t >= SOSP[p].s) { t -= SOSP[p].s; p++; }
+  const ph = SOSP[p], k = ease(Math.min(1, t / ph.s));
+  $('#sDisc').style.transform = `scale(${(ph.a + (ph.b - ph.a) * k).toFixed(4)})`;
+  if (p !== SO.p || c !== SO.c) {
+    SO.p = p; SO.c = c;
+    $('#sPhase').textContent = ph.l; $('#sHint').textContent = ph.h;
+    $$('#sSteps .row').forEach((r, j) => { r.classList.toggle('cur', j === p); r.classList.toggle('ok', j < p); });
+    $('#sCycle').textContent = `Nhịp ${c + 1}/3`;
+    $$('#sDots i').forEach((x, j) => x.classList.toggle('on', j <= c));
+    tone(p < 2);
+  }
+  const sec = Math.floor(t) + 1;
+  if (sec !== SO.sec) { SO.sec = sec; $('#sNum').textContent = sec; }
+  SO.raf = requestAnimationFrame(sosLoop);
+}
+function sosDone() {
+  SO.run = false; wake(false);
+  $('#sDisc').style.transform = 'scale(.42)';
+  $('#sPhase').textContent = 'Xong';
+  $('#sHint').textContent = 'Thở bình thường lại vài nhịp. Thấy đỡ hơn chưa?';
+  $('#sNum').textContent = ''; $('#sCycle').textContent = '3/3 nhịp';
+  $$('#sSteps .row').forEach(r => { r.classList.toggle('cur', false); r.classList.add('ok'); });
+  $('#sosEnd').hidden = false;
+  S.set('sosLog', [...S.get('sosLog', []), now().getTime()]);
+}
+
+/* ---------- Buổi tập gym ---------- */
+let WS = null;
+function parseEx(e) {
+  const m = e[2].match(/^(\d+)\s*×\s*(.+)$/);
+  const sets = m ? +m[1] : 1, rs = m ? m[2] : e[2], nums = rs.match(/\d+/g) || [];
+  return { sets, reps: nums.length ? +nums[nums.length - 1] : 0,
+    unit: /′/.test(rs) ? 'phút' : /\ds\b/.test(rs) ? 'giây' : 'rep',
+    per: /\/bên/.test(rs) ? ' /bên' : /\/chân/.test(rs) ? ' /chân' : '', rest: parseInt(e[3]) || 0 };
+}
+const fmtKg = k => Number.isInteger(k) ? String(k) : k.toFixed(1).replace('.', ',');
+function startWorkout(si) {
+  if (W[si].t === 'rest') return;
+  WS = { si, ei: 0, set: 0, t0: Date.now(), kg: S.get('kg', {}), reps: {}, done: {}, next: null, restS: 0 };
+  go('play');
+}
+function demoWS(parts) { // dùng cho ảnh chụp demo: play/<buổi>/<bài>/<hiệp>/<kg>
+  const si = +parts[1], ei = +parts[2] || 0, set = +parts[3] || 0, kg = +parts[4] || 0;
+  if (!W[si] || !W[si].ex[ei]) return false;
+  const e = W[si].ex[ei], p = parseEx(e);
+  WS = { si, ei, set, t0: Date.now() - 14 * 60e3, kg: { [e[0]]: kg }, reps: {}, next: null, restS: p.rest,
+    done: { [ei]: Array.from({ length: set }, () => ({ kg, reps: p.reps })) } };
+  return true;
+}
+function openPlay(parts) {
+  if (parts.length > 1) demoWS(parts);
+  if (!WS) { const gi = gidx(now()); if (W[gi].t === 'rest') { go('gym'); return; } WS = { si: gi, ei: 0, set: 0, t0: Date.now(), kg: S.get('kg', {}), reps: {}, done: {}, next: null, restS: 0 }; }
+  renderPlay();
+}
+function renderPlay() {
+  const g = W[WS.si], e = g.ex[WS.ei], p = parseEx(e), lift = g.t === 'lift';
+  $('#wName').textContent = g.name;
+  $('#wPos').textContent = `Bài ${WS.ei + 1}/${g.ex.length}`;
+  $('#wClock').textContent = mmss((Date.now() - WS.t0) / 1000);
+  $('#wSegs').innerHTML = g.ex.map((_, k) => `<i class="${k < WS.ei ? 'd' : k === WS.ei ? 'c' : ''}"></i>`).join('');
+  $('#wEx').textContent = e[0];
+  $('#wEn').textContent = `${e[1]} · ${e[2]}${e[3] ? ' · nghỉ ' + e[3] : ''}`;
+  const kg = WS.kg[e[0]] || 0, reps = WS.reps[e[0]] ?? p.reps;
+  $('#wKg').textContent = kg ? fmtKg(kg) : '—';
+  $('.st2').hidden = !lift;
+  $('#wRep').textContent = reps;
+  $('#wRepL').textContent = p.unit === 'rep' ? 'Số rep' : 'Thời gian';
+  $('#wRepU').textContent = (p.unit === 'rep' ? '' : p.unit) + p.per;
+  const br = e[4] || '', rows = [];
+  if (/^Thở ra khi /.test(br)) { rows.push(['Thở ra', br.replace(/^Thở ra /, '') + ', bằng miệng']); rows.push(['Hít vào', 'khi thả về, êm bằng mũi']); }
+  else if (br) rows.push(['Nhịp thở', br]);
+  if (lift) rows.push(['Bụng', 'gồng nhẹ 20–30%, không nín thở']);
+  $('#wBreath').innerHTML = rows.map(r => `<div class="row kv"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
+  const dn = WS.done[WS.ei] || [], unitS = p.unit === 'rep' ? '' : (p.unit === 'giây' ? 's' : '′');
+  $('#wSets').innerHTML = Array.from({ length: p.sets }, (_, k) => {
+    const isDone = k < WS.set, cur = k === WS.set, v = dn[k] || { kg, reps };
+    const txt = (lift ? (v.kg ? fmtKg(v.kg) + ' kg × ' : '') : '') + v.reps + unitS + p.per;
+    return `<div class="row ${cur ? 'cur' : ''}"><span class="tx"><b>Hiệp ${k + 1}</b></span><span class="val">${txt}</span>
+      <span class="ck ${isDone ? 'on bg-orange' : ''}">${ico('check')}</span></div>`;
+  }).join('');
+  $('#wHowWrap').hidden = !(e[6] || e[5]);
+  $('#wHow').innerHTML = (e[6] || '') + (e[5] ? `<div class="exw" style="font-size:15px;margin-top:6px">${e[5]}</div>` : '');
+  $('#wHeavy').hidden = !lift;
+  const last = WS.set >= p.sets - 1 && WS.ei >= g.ex.length - 1;
+  $('#wDone').textContent = last ? 'Xong buổi tập' : 'Xong hiệp';
+}
+function kgAdj(dir) {
+  const e = W[WS.si].ex[WS.ei], k = WS.kg[e[0]] || 0, step = k < 20 ? 1 : 2.5;
+  WS.kg[e[0]] = Math.max(0, Math.round((k + dir * step) * 2) / 2);
+  renderPlay();
+}
+function repAdj(dir) {
+  const e = W[WS.si].ex[WS.ei], p = parseEx(e), r = WS.reps[e[0]] ?? p.reps;
+  WS.reps[e[0]] = Math.max(1, r + dir * (p.unit === 'giây' ? 5 : 1));
+  renderPlay();
+}
+function heavy() {
+  const e = W[WS.si].ex[WS.ei], k = WS.kg[e[0]] || 0;
+  S.set('heavy', S.get('heavy', 0) + 1);
+  if (k) { WS.kg[e[0]] = Math.max(0, Math.round(k * 0.9 * 2) / 2); renderPlay(); toast(`Đã giảm còn ${fmtKg(WS.kg[e[0]])} kg. Thở ra đều khi dùng lực.`); }
+  else toast('Giảm tạ khoảng 10% cho hiệp sau, thở ra đều khi dùng lực.');
+}
+function setDone() {
+  ua();
+  const g = W[WS.si], e = g.ex[WS.ei], p = parseEx(e);
+  (WS.done[WS.ei] = WS.done[WS.ei] || [])[WS.set] = { kg: WS.kg[e[0]] || 0, reps: WS.reps[e[0]] ?? p.reps };
+  S.set('kg', WS.kg);
+  WS.set++;
+  const lastSet = WS.set >= p.sets, lastEx = WS.ei >= g.ex.length - 1;
+  if (lastSet && lastEx) return finishWorkout();
+  WS.next = lastSet ? { ei: WS.ei + 1, set: 0 } : { ei: WS.ei, set: WS.set };
+  if (p.rest > 0) { WS.restS = p.rest; go('rest'); }
+  else { WS.ei = WS.next.ei; WS.set = WS.next.set; WS.next = null; renderPlay(); scrollTo(0, 0); }
+}
+function finishWorkout() {
+  const mins = Math.round((Date.now() - WS.t0) / 60000), d = now();
+  S.set('gymLog', [...S.get('gymLog', []), { d: dk(d), si: WS.si, mins }]);
+  if (WS.si === gidx(d)) markDone(dk(d), 0, true);
+  WS = null;
+  toast(`Xong buổi tập (${mins} phút). Giờ thở 4–6 để hạ nhịp tim.`);
+  go('pacer/r46/5');
+}
+function endWorkout() {
+  if (WS && Object.keys(WS.done).length && !confirm('Kết thúc buổi tập giữa chừng?')) return;
+  WS = null; go('gym');
+}
+
+/* ---------- Nghỉ giữa hiệp ---------- */
+const R = { left: 0, tot: 60, iv: null, b: 0, bs: 0, bp: 0 };
+function openRest(parts) {
+  if (parts.length > 1 && demoWS(parts)) WS.next = { ei: WS.ei, set: WS.set };
+  if (!WS || !WS.next) { go(WS ? 'play' : 'gym'); return; }
+  const g = W[WS.si], e = g.ex[WS.ei], p = parseEx(e);
+  R.tot = R.left = WS.restS || 60; R.b = 0;
+  $('#rSub').textContent = `${e[0]} · xong hiệp ${WS.set}/${p.sets}`;
+  if (WS.next.ei === WS.ei) {
+    const kg = WS.kg[e[0]] || 0, reps = WS.reps[e[0]] ?? p.reps;
+    $('#rNext').textContent = `Hiệp ${WS.next.set + 1}/${p.sets} · ${kg ? fmtKg(kg) + ' kg × ' : ''}${reps}${p.per}`;
+  } else {
+    const n = g.ex[WS.next.ei];
+    $('#rNext').textContent = `${n[0]} · ${n[2]}`;
+  }
+  restDraw(); restBreath(0);
+  R.iv = setInterval(restTick, 1000);
+}
+function restTick() {
+  R.left--; R.bs++;
+  if (R.bs >= (R.bp === 0 ? 4 : 6)) { if (R.bp === 1) R.b++; restBreath(1 - R.bp); }
+  restDraw();
+  if (R.left <= 0) { tone(true); restEnd(); }
+}
+function restBreath(p) {
+  R.bp = p; R.bs = 0;
+  $('#rBreath').textContent = R.b >= 4 ? 'Thở tự nhiên' : (p === 0 ? 'Hít vào · 4' : 'Thở ra chậm · 6');
+  $$('#rDots i').forEach((x, k) => x.classList.toggle('on', k < R.b));
+}
+function restDraw() {
+  $('#rClock').textContent = mmss(Math.max(0, R.left));
+  const C = 2 * Math.PI * 132, a = $('#rArc');
+  a.style.strokeDasharray = C;
+  a.style.strokeDashoffset = C * (1 - Math.max(0, R.left) / R.tot);
+}
+function restAdd(s) { R.left += s; R.tot += s; restDraw(); }
+function restEnd() {
+  clearInterval(R.iv); R.iv = null;
+  if (WS && WS.next) { WS.ei = WS.next.ei; WS.set = WS.next.set; WS.next = null; }
+  go('play');
+}
+
+/* ---------- Sau buổi thở ---------- */
+let feel = -1;
+function renderCheck(demo) {
+  const L = LAST || { title: 'Thở 4–6', min: 5, cyc: 30 };
+  $('#cTitle').textContent = `Xong ${L.min} phút`;
+  $('#cSub').textContent = `${L.title} · ${L.cyc} nhịp`;
+  feel = demo ? 0 : -1;
+  $$('#cFeel .opt').forEach(o => o.classList.toggle('on', +o.dataset.v === feel));
+  $('#cHr0').value = demo ? 82 : ''; $('#cHr1').value = demo ? 76 : '';
+  $$('.cSig').forEach((s, k) => { s.checked = demo ? k < 2 : false; });
+  hrDelta();
+}
+$('#cFeel').onclick = e => { const o = e.target.closest('.opt'); if (!o) return; feel = +o.dataset.v; $$('#cFeel .opt').forEach(x => x.classList.toggle('on', x === o)); };
+function hrDelta() {
+  const a = parseInt($('#cHr0').value), b = parseInt($('#cHr1').value), f = $('#cDelta');
+  if (!(a > 0 && b > 0)) { f.textContent = 'Đo bằng đồng hồ hoặc vòng đeo tay. Giảm 3–7 bpm là thở đúng.'; f.className = 'foot'; return; }
+  const dlt = a - b;
+  f.className = 'foot ' + (dlt >= 3 ? 'c-green' : '');
+  f.textContent = dlt >= 3 && dlt <= 7 ? `Giảm ${dlt} bpm, đạt mức 3–7 bpm.` : dlt > 7 ? `Giảm ${dlt} bpm, rất tốt.`
+    : dlt > 0 ? `Giảm ${dlt} bpm, chưa tới 3. Buổi sau thở chậm và êm hơn.` : 'Nhịp tim chưa giảm. Thử ngồi yên 1 phút rồi đo lại.';
+}
+$('#cHr0').oninput = hrDelta; $('#cHr1').oninput = hrDelta;
+function saveCheck() {
+  const L = LAST || { title: 'Thở 4–6', min: 5, cyc: 30 };
+  S.set('log', [...S.get('log', []), { t: now().getTime(), title: L.title, min: L.min, feel,
+    hr: [parseInt($('#cHr0').value) || null, parseInt($('#cHr1').value) || null], sig: $$('.cSig').map(s => s.checked) }]);
+  if (pending) markDone(pending.key, pending.i, true);
+  pending = null; LAST = null;
+  toast('Đã lưu');
+  go(lastTab);
+}
+
+/* ---------- Cài đặt ---------- */
+function renderSettings() {
+  setSeg('#stTheme', themePref()); setSeg('#stRhythm', S.get('rhythm', 6));
+  $('#stSound').checked = S.get('sound', true); $('#stWake').checked = S.get('wake', true);
+}
+$('#stTheme').onclick = e => { const b = e.target.closest('button'); if (b) setTheme(b.dataset.v); };
+$('#stRhythm').onclick = e => { const b = e.target.closest('button'); if (b) { S.set('rhythm', +b.dataset.v); setSeg('#stRhythm', +b.dataset.v); } };
+$('#stSound').onchange = e => { S.set('sound', e.target.checked); syncSpk(); };
+$('#stWake').onchange = e => S.set('wake', e.target.checked);
+function resetData() {
+  if (!confirm('Xoá toàn bộ dữ liệu đã lưu trên máy này?')) return;
+  Object.keys(localStorage).filter(k => k.startsWith('hitho')).forEach(k => localStorage.removeItem(k));
+  applyTheme(); renderSettings(); toast('Đã xoá dữ liệu');
+}
+
+/* ---------- Điều hướng ---------- */
+const FULL = new Set(['pacer', 'sos', 'check', 'play', 'rest']);
+const TAB = { home: 'home', lib: 'lib', gym: 'gym', ses: 'gym', prog: 'prog', settings: 'home' };
+let cur = 'home', lastTab = 'home';
+function stopAll() {
+  P.run = false; cancelAnimationFrame(P.raf);
+  SO.run = false; cancelAnimationFrame(SO.raf);
+  clearInterval(R.iv); R.iv = null;
+  wake(false);
+}
+function go(h) { if (location.hash.slice(1) === h) route(); else location.hash = h; }
+function closeFull() { stopAll(); go(lastTab); }
+function route() {
+  const parts = (decodeURIComponent(location.hash.slice(1)) || 'home').split('/');
+  let id = parts[0];
+  const el = document.getElementById(id);
+  if (!el || !el.classList.contains('screen')) id = 'home';
+  stopAll();
+  cur = id;
+  if (TAB[id] && id !== 'ses' && id !== 'settings') lastTab = id;
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  document.body.classList.toggle('full', FULL.has(id));
+  $$('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === TAB[id]));
+  const R2 = {
+    home: renderHome, gym: renderGym, settings: renderSettings,
+    ses: () => renderSes(parts[1] != null ? +parts[1] : gidx(now())),
+    pacer: () => openPacer(parts[1] || 'r46', +(parts[2] || 5), parts[3] === 'auto'),
+    sos: openSos, play: () => openPlay(parts), rest: () => openRest(parts),
+    check: () => renderCheck(parts[1] === 'demo')
+  };
+  if (R2[id]) R2[id]();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+setInterval(() => {
+  if (WS && cur === 'play') $('#wClock').textContent = mmss((Date.now() - WS.t0) / 1000);
+  if (cur === 'home' && now().getSeconds() < 1) renderHome();
+}, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && cur === 'home') renderHome(); });
+applyTheme();
+route();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
